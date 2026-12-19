@@ -362,7 +362,7 @@ Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels 
 <h3>Diphthongs</h3>
 <p>Because Scottish English is rhotic and realizes FACE/GOAT as monophthongs, RP centering diphthongs (NEAR, SQUARE, NORTH, FORCE, CURE) are written as a basic vowel + <code>r</code>. Only three primary diphthong spellings are required.</p>
 <table><tr><th>Spelling</th><th>IPA</th><th>Corresponding English set</th><th>Examples</th></tr>
-<tr><td><strong>ai</strong></td><td>/aɪ ~ ʌi/</td><td>PRICE</td><td>dai, fainal, nais, laivka</td></tr>
+<tr><td><strong>ai</strong></td><td>/aɪ ~ ʌi/</td><td>PRICE</td><td>taim, dai, fainal, nais, laivka</td></tr>
 <tr><td><strong>au / ow</strong></td><td>/ʌʉ ~ aʊ/</td><td>MOUTH</td><td>brown, outta, boutta</td></tr>
 <tr><td><strong>oi / oy</strong></td><td>/ɔɪ ~ ɔe/</td><td>CHOICE</td><td>boy, noise</td></tr>
 </table>
@@ -380,11 +380,13 @@ Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels 
 <tr><td>x</td><td><strong>ks</strong></td><td>x → ks</td></tr>
 <tr><td>th / voiced th</td><td><strong>th / þ</strong></td><td>Distinguish voicing</td></tr>
 </table>
+<div class="rule-box"><strong>NO MAGIC E (ROMAJI-LIKE SPELLING)</strong>
+For all parts of speech <em>except pronouns and question words</em> (e.g., <code>I</code>, <code>you</code>, <code>he</code>, <code>she</code>, <code>they</code>, <code>what</code>, <code>how</code>, <code>who</code>), words are spelled transparently as pronounced, similar to romaji. Silent / magic <code>e</code> is removed (e.g., <code>time → taim</code>, <code>nice → nais</code>, <code>have → hav</code>, <code>die → dai</code>).</div>
 <h3>Vowels and word endings</h3>
 <p>The five vowel letters are <code>a e i o u</code>. Diphthongs are represented by vowel combinations (<code>ai</code>, <code>au/ow</code>, <code>oi/oy</code>). The letter <code>y</code> is common at the ends of words, as in <code>kuestyen</code> and <code>leizy</code>.</p>
 <h3>Examples</h3>
 <div class="example"><span class="example-label">REGULARIZED WORDS</span>
-<em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>nice → nais</em><br><em>dinner → dinar</em><br><em>the → þe</em>
+<em>time → taim</em><br><em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>nice → nais</em><br><em>dinner → dinar</em><br><em>the → þe</em>
 </div>
 <div class="rule-box"><strong>ORTHOGRAPHY ENGINE</strong> The intended conversion pipeline is English word or text → SSE IPA pronunciation → Eastern Calendar English grapheme rules. A future converter should preserve grammatical morphemes such as -ka, -k, -s, -ed, and -ten rather than blindly respelling them.</div>
 </section>
@@ -500,6 +502,7 @@ Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels 
 <tr><td>th / þ</td><td>/θ/ voiceless; /ð/ voiced</td></tr>
 <tr><td>q / c</td><td>Both become k</td></tr>
 <tr><td>x</td><td>Becomes ks</td></tr>
+<tr><td>Silent / magic e</td><td>Removed outside pronouns and question words (e.g., time → taim)</td></tr>
 <tr><td>Word-final y</td><td>Common</td></tr>
 <tr><td>Word order</td><td>SVO main order; subject may be omitted when clear</td></tr>
 <tr><td>First person</td><td>-ka</td></tr>
