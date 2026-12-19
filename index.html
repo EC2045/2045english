@@ -348,15 +348,28 @@ footer span { color: #fff; }
 </section>
 <section id="sounds">
 <span class="section-num">§ 1</span><h2>Pronunciation and Sounds</h2>
-<p class="chapter-intro">Scottish English is selected as the pronunciation reference. The intention is to use a clear, rhotic Scottish English model rather than introduce a separate schwa-heavy system.</p>
-<h3>Vowel letters</h3>
-<table><tr><th>Letters</th><th>Role</th></tr>
-<tr><td><strong>a e i o u</strong></td><td>The five basic vowel letters</td></tr>
-<tr><td>Vowel combinations</td><td>Used to represent diphthongs</td></tr></table>
-<p>The exact IPA value of each vowel and diphthong still needs a complete chart. The current design does not require a separate phonemic schwa /ə/; unstressed vowels are to be represented using the established vowel system.</p>
+<p class="chapter-intro">Scottish Standard English (SSE) is the pronunciation reference: a rhotic system with monophthongal FACE/GOAT vowels, merged LOT/THOUGHT and FOOT/GOOSE pairs, and no separate phonemic schwa /ə/.</p>
+<h3>Basic vowel letters (monophthongs)</h3>
+<table><tr><th>Spelling</th><th>SSE-based IPA</th><th>Corresponding English sets</th><th>Examples</th></tr>
+<tr><td><strong>a</strong></td><td>/a/ (word-final / unstressed: [a])</td><td>TRAP, BATH, PALM, commA</td><td>hav, am, dinar, ma</td></tr>
+<tr><td><strong>e</strong></td><td>/ɛ ~ e/</td><td>DRESS, FACE (monophthong)</td><td>þe, meet</td></tr>
+<tr><td><strong>i</strong></td><td>/ɪ ~ i/</td><td>KIT, FLEECE, happY (also <code>y</code>)</td><td>movi, kuik, leizy</td></tr>
+<tr><td><strong>o</strong></td><td>/ɔ ~ o/</td><td>LOT, CLOTH, THOUGHT, GOAT</td><td>dog, foks, noll</td></tr>
+<tr><td><strong>u</strong></td><td>/ʉ ~ u/ (STRUT: /ʌ ~ u/)</td><td>FOOT, GOOSE, STRUT</td><td>dunno, jump</td></tr>
+</table>
+<div class="rule-box"><strong>NO-SCHWA RULE &amp; WORD-FINAL -a</strong>
+Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels retain their written vowel quality. In particular, word-final <code>-a</code> — including <code>ma</code>, <code>wanna</code>, <code>gonna</code>, <code>gotta</code>, <code>hafta</code>, <code>kinda</code>, <code>sorta</code>, <code>outta</code>, <code>lotta</code>, <code>dija</code>, and <code>whatcha</code> — is pronounced clearly as /a/, not reduced to /ə/.</div>
+<h3>Diphthongs</h3>
+<p>Because Scottish English is rhotic and realizes FACE/GOAT as monophthongs, RP centering diphthongs (NEAR, SQUARE, NORTH, FORCE, CURE) are written as a basic vowel + <code>r</code>. Only three primary diphthong spellings are required.</p>
+<table><tr><th>Spelling</th><th>IPA</th><th>Corresponding English set</th><th>Examples</th></tr>
+<tr><td><strong>ai</strong></td><td>/aɪ ~ ʌi/</td><td>PRICE</td><td>dai, fainal, nais, laivka</td></tr>
+<tr><td><strong>au / ow</strong></td><td>/ʌʉ ~ aʊ/</td><td>MOUTH</td><td>brown, outta, boutta</td></tr>
+<tr><td><strong>oi / oy</strong></td><td>/ɔɪ ~ ɔe/</td><td>CHOICE</td><td>boy, noise</td></tr>
+</table>
+<p>The orthographic form <code>ee</code> may appear in established spellings (e.g., <code>peepol</code>, <code>sleep</code>, <code>meet</code>) for /i/, and <code>ou</code> appears in word-final reduced syllabic forms such as <code>appou</code>. Legacy <code>æ</code> in <code>bræd</code> is flagged for future alignment with <code>e</code> or <code>a</code>.</p>
 <h3>Dental fricatives</h3>
 <table><tr><th>Spelling</th><th>IPA</th><th>Example</th></tr><tr><td><strong>th</strong></td><td>/θ/</td><td>think</td></tr><tr><td><strong>þ</strong></td><td>/ð/</td><td>þe</td></tr></table>
-<p><code>th</code> is voiceless, while <code>þ</code> is voiced.</p>
+<p><code>th</code> is voiceless, while <code>þ</code> is voiced. <code>r</code> is rhotic (pronounced in all positions, including syllable-finally as in <code>dinar</code> and <code>forever</code>).</p>
 </section>
 <section id="spelling">
 <span class="section-num">§ 2</span><h2>Spelling Rules</h2>
@@ -368,12 +381,12 @@ footer span { color: #fff; }
 <tr><td>th / voiced th</td><td><strong>th / þ</strong></td><td>Distinguish voicing</td></tr>
 </table>
 <h3>Vowels and word endings</h3>
-<p>The five vowel letters are <code>a e i o u</code>. Diphthongs are represented by vowel combinations. The letter <code>y</code> is common at the ends of words, as in <code>kuestyen</code> and <code>leizy</code>.</p>
+<p>The five vowel letters are <code>a e i o u</code>. Diphthongs are represented by vowel combinations (<code>ai</code>, <code>au/ow</code>, <code>oi/oy</code>). The letter <code>y</code> is common at the ends of words, as in <code>kuestyen</code> and <code>leizy</code>.</p>
 <h3>Examples</h3>
 <div class="example"><span class="example-label">REGULARIZED WORDS</span>
 <em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>nice → nais</em><br><em>dinner → dinar</em><br><em>the → þe</em>
 </div>
-<div class="rule-box"><strong>ORTHOGRAPHY ENGINE</strong> The intended conversion pipeline is English word or text → IPA pronunciation → Eastern Calendar English grapheme rules. A future converter should preserve grammatical morphemes such as -ka, -k, -s, -ed, and -ten rather than blindly respelling them.</div>
+<div class="rule-box"><strong>ORTHOGRAPHY ENGINE</strong> The intended conversion pipeline is English word or text → SSE IPA pronunciation → Eastern Calendar English grapheme rules. A future converter should preserve grammatical morphemes such as -ka, -k, -s, -ed, and -ten rather than blindly respelling them.</div>
 </section>
 <section id="syntax">
 <span class="section-num">§ 3</span><h2>Word Order</h2>
@@ -480,9 +493,10 @@ footer span { color: #fff; }
 <span class="section-num">§ 10</span><h2>Current Reference Table</h2>
 <table class="summary-table">
 <tr><th>Feature</th><th>Current specification</th></tr>
-<tr><td>Pronunciation reference</td><td>Scottish English</td></tr>
-<tr><td>Vowels</td><td>a, e, i, o, u; diphthongs use combinations</td></tr>
-<tr><td>Schwa</td><td>No separate phonemic schwa planned at present</td></tr>
+<tr><td>Pronunciation reference</td><td>Scottish Standard English (rhotic)</td></tr>
+<tr><td>Vowels (monophthongs)</td><td>a /a/, e /ɛ~e/, i /ɪ~i/, o /ɔ~o/, u /ʉ~u/</td></tr>
+<tr><td>Diphthongs</td><td>ai /aɪ~ʌi/, au/ow /ʌʉ~aʊ/, oi/oy /ɔɪ~ɔe/</td></tr>
+<tr><td>Schwa / word-final -a</td><td>No phonemic schwa /ə/; word-final -a pronounced /a/</td></tr>
 <tr><td>th / þ</td><td>/θ/ voiceless; /ð/ voiced</td></tr>
 <tr><td>q / c</td><td>Both become k</td></tr>
 <tr><td>x</td><td>Becomes ks</td></tr>
@@ -502,7 +516,7 @@ footer span { color: #fff; }
 <tr><td>of-fused forms</td><td>kinda, sorta, outta, lotta</td></tr>
 <tr><td>Functional forms</td><td>dija, whatcha, ion, aint, innit</td></tr>
 <tr><td>dunno</td><td>Single verb “not know” (dunnoka / dunnok / dunnos / dunnokaed)</td></tr>
-<tr><td>Open areas</td><td>Full IPA chart, exact diphthong spellings, detailed -ten morphology, full question syntax</td></tr>
+<tr><td>Open areas</td><td>Legacy bræd (æ) alignment, detailed -ten morphology, full question syntax, consonant clusters</td></tr>
 </table>
 </section>
 </div>
