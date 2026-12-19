@@ -22,7 +22,7 @@
   --accent2: #c8401a;
   --rule: #c8c4bc;
   --code-bg: #e8e4dd;
-  --font-display: 'Georgia', 'Noto Serif JP', serif;
+  --font-display: '2045alphabet', 'Noto Sans JP', serif;
   --font-body: 'Georgia', 'Times New Roman', serif;
   --font-mono: 'Courier New', monospace;
 }
@@ -337,13 +337,13 @@ footer span { color: #fff; }
 <div class="header-sub">Scottish English-based Pronunciation · Regularized Grammar</div>
 </div></header>
 <nav><ul>
-<li><a href="#overview">Overview</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#spelling">Spelling</a></li><li><a href="#syntax">Syntax</a></li><li><a href="#verbs">Verbs</a></li><li><a href="#past">Past</a></li><li><a href="#voice">Voice</a></li><li><a href="#future">Future</a></li><li><a href="#examples">Examples</a></li><li><a href="#summary">Summary</a></li>
+<li><a href="#overview">Overview</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#spelling">Spelling</a></li><li><a href="#syntax">Syntax</a></li><li><a href="#verbs">Verbs</a></li><li><a href="#past">Past</a></li><li><a href="#voice">Voice</a></li><li><a href="#future">Future</a></li><li><a href="#colloquial">Colloquial</a></li><li><a href="#examples">Examples</a></li><li><a href="#summary">Summary</a></li>
 </ul></nav>
 <div class="container">
 <section id="overview">
 <span class="section-num">§ 0</span><h2>Overview</h2>
 <p class="chapter-intro">Eastern Calendar English is an English-based language with regularized spelling and a speaker-aware verb system. Its pronunciation reference is Scottish English, while its grammar and orthography are independently developed.</p>
-<div class="rule-box"><strong>DESIGN PRINCIPLES</strong> Use a mostly phonemic spelling system, retain the Latin alphabet with the additional letter þ, regularize grammar, and let verb endings encode person and viewpoint. Established spoken forms such as wanna and gonna are accepted.</div>
+<div class="rule-box"><strong>DESIGN PRINCIPLES</strong> Use a mostly phonemic spelling system, retain the Latin alphabet with the additional letter þ, regularize grammar, and let verb endings encode person and viewpoint. Established spoken forms such as wanna, gonna, hafta, kinda, dija, aint, innit, and dunno are accepted as standard grammar.</div>
 <p>The specification is a working standard. Where a complete rule has not yet been decided, the page marks it as open instead of inventing details.</p>
 </section>
 <section id="sounds">
@@ -371,7 +371,7 @@ footer span { color: #fff; }
 <p>The five vowel letters are <code>a e i o u</code>. Diphthongs are represented by vowel combinations. The letter <code>y</code> is common at the ends of words, as in <code>kuestyen</code> and <code>leizy</code>.</p>
 <h3>Examples</h3>
 <div class="example"><span class="example-label">REGULARIZED WORDS</span>
-<em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>the → þe</em>
+<em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>nice → nais</em><br><em>dinner → dinar</em><br><em>the → þe</em>
 </div>
 <div class="rule-box"><strong>ORTHOGRAPHY ENGINE</strong> The intended conversion pipeline is English word or text → IPA pronunciation → Eastern Calendar English grapheme rules. A future converter should preserve grammatical morphemes such as -ka, -k, -s, -ed, and -ten rather than blindly respelling them.</div>
 </section>
@@ -379,7 +379,7 @@ footer span { color: #fff; }
 <span class="section-num">§ 3</span><h2>Word Order</h2>
 <p class="chapter-intro">The main word order is Subject–Verb–Object (SVO).</p>
 <div class="example"><span class="example-label">SVO PATTERN</span><em>Subject + Verb + Object</em><br>The subject comes first, followed by the verb and then the object.</div>
-<p>Other constructions may allow different orders for emphasis or special grammatical purposes, but SVO is the main/default pattern.</p>
+<p>Other constructions may allow different orders for emphasis or special grammatical purposes, but SVO is the main/default pattern. Explicit subject pronouns may be omitted when person is clear from the verb or copula (e.g., <code>am Ritsuto</code>).</p>
 </section>
 <section id="verbs">
 <span class="section-num">§ 4</span><h2>Verb Conjugation</h2>
@@ -424,15 +424,60 @@ footer span { color: #fff; }
 <h3>not — negation</h3><p><code>not</code> modifies the verb directly, rather than negating the future marker itself.</p>
 <div class="example"><span class="example-label">NEGATED VERB</span><em>Peepol noll not laivka forever.</em><br>“People won't live forever” / “People cannot live forever.”</div>
 </section>
+<section id="colloquial">
+<span class="section-num">§ 8</span><h2>Colloquial and Grammaticalized Forms</h2>
+<p class="chapter-intro">Established spoken contractions and fused forms are accepted as standard grammar rather than treated as informal errors.</p>
+<h3>to-fused semi-modals</h3>
+<p>When <code>to</code> merges with a preceding verb or expression before another verb, the fused form is standard. The following verb retains its person ending where applicable.</p>
+<table><tr><th>Form</th><th>Origin / meaning</th></tr>
+<tr><td><strong>wanna</strong></td><td>want to</td></tr>
+<tr><td><strong>gonna</strong></td><td>going to</td></tr>
+<tr><td><strong>gotta</strong></td><td>got to</td></tr>
+<tr><td><strong>hafta</strong></td><td>have to / obligation</td></tr>
+<tr><td><strong>usta</strong></td><td>used to</td></tr>
+<tr><td><strong>supposta</strong></td><td>supposed to</td></tr>
+<tr><td><strong>oughta</strong></td><td>ought to</td></tr>
+<tr><td><strong>tryna</strong></td><td>trying to</td></tr>
+<tr><td><strong>finna</strong></td><td>fixing to / about to</td></tr>
+<tr><td><strong>boutta</strong></td><td>about to</td></tr>
+</table>
+<h3>of-fused forms</h3>
+<p>Common reduced expressions containing <code>of</code> are accepted as single lexical items.</p>
+<table><tr><th>Form</th><th>Origin / meaning</th></tr>
+<tr><td><strong>kinda</strong></td><td>kind of</td></tr>
+<tr><td><strong>sorta</strong></td><td>sort of</td></tr>
+<tr><td><strong>outta</strong></td><td>out of</td></tr>
+<tr><td><strong>lotta</strong></td><td>a lot of</td></tr>
+</table>
+<h3>Grammaticalized functional forms</h3>
+<table><tr><th>Form</th><th>Function</th><th>Status</th></tr>
+<tr><td><strong>dija</strong></td><td>Past second-person interrogative form (from “did you”)</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong>whatcha</strong></td><td>What are / have you</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong>ion</strong></td><td>I don't</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong>aint</strong></td><td>Negative copula / auxiliary (written without an apostrophe)</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong>innit</strong></td><td>General sentence-final confirmation tag</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+</table>
+<h3>dunno — lexical verb “not know”</h3>
+<p><code>dunno</code> is treated as a single independent verb meaning “to not know” and takes regular person and past endings.</p>
+<table><tr><th>Form</th><th>Meaning</th></tr>
+<tr><td><strong>dunnoka</strong></td><td>I / we don't know</td></tr>
+<tr><td><strong>dunnok</strong></td><td>You don't know</td></tr>
+<tr><td><strong>dunnos</strong></td><td>He / she / it / they don't know</td></tr>
+<tr><td><strong>dunnokaed</strong></td><td>I / we didn't know</td></tr>
+</table>
+</section>
 <section id="examples">
-<span class="section-num">§ 8</span><h2>Example Sentences</h2>
+<span class="section-num">§ 9</span><h2>Example Sentences</h2>
+<div class="example"><span class="example-label">SELF-INTRODUCTION (DROPPED SUBJECT)</span><em>am Ritsuto</em><br>“I am Ritsuto.”</div>
+<div class="example"><span class="example-label">GREETING</span><em>Nais to meet you</em><br>“Nice to meet you.”</div>
+<div class="example"><span class="example-label">QUESTION (SECOND PERSON -k)</span><em>how do eatk dinar</em><br>“How do you eat dinner?”</div>
 <div class="example"><span class="example-label">THE QUICK BROWN FOX</span><em>þe kuik brown foks jumps over þe leizy dog.</em></div>
 <div class="example"><span class="example-label">PAST</span><em>watchkaed</em><br>“I saw.”</div>
 <div class="example"><span class="example-label">UNWANTED VIEWING</span><em>ma hooka the movi wiþ him</em><br>“I ended up having to watch a movie I didn't want to see with him.”</div>
 <div class="example"><span class="example-label">DESTINY</span><em>Peepol noll daika.</em><br>“People are destined to die.”</div>
 </section>
 <section id="summary">
-<span class="section-num">§ 9</span><h2>Current Reference Table</h2>
+<span class="section-num">§ 10</span><h2>Current Reference Table</h2>
 <table class="summary-table">
 <tr><th>Feature</th><th>Current specification</th></tr>
 <tr><td>Pronunciation reference</td><td>Scottish English</td></tr>
@@ -442,7 +487,7 @@ footer span { color: #fff; }
 <tr><td>q / c</td><td>Both become k</td></tr>
 <tr><td>x</td><td>Becomes ks</td></tr>
 <tr><td>Word-final y</td><td>Common</td></tr>
-<tr><td>Word order</td><td>SVO main order</td></tr>
+<tr><td>Word order</td><td>SVO main order; subject may be omitted when clear</td></tr>
 <tr><td>First person</td><td>-ka</td></tr>
 <tr><td>Second person</td><td>-k</td></tr>
 <tr><td>Third person</td><td>-s</td></tr>
@@ -453,8 +498,10 @@ footer span { color: #fff; }
 <tr><td>will</td><td>Ordinary modal use</td></tr>
 <tr><td>noll</td><td>Externally determined / fated future</td></tr>
 <tr><td>not</td><td>Directly negates the verb</td></tr>
-<tr><td>wanna / gonna / gotta</td><td>Accepted forms</td></tr>
-<tr><td>dija</td><td>Past second-person interrogative form</td></tr>
+<tr><td>to-fused forms</td><td>wanna, gonna, gotta, hafta, usta, supposta, oughta, tryna, finna, boutta</td></tr>
+<tr><td>of-fused forms</td><td>kinda, sorta, outta, lotta</td></tr>
+<tr><td>Functional forms</td><td>dija, whatcha, ion, aint, innit</td></tr>
+<tr><td>dunno</td><td>Single verb “not know” (dunnoka / dunnok / dunnos / dunnokaed)</td></tr>
 <tr><td>Open areas</td><td>Full IPA chart, exact diphthong spellings, detailed -ten morphology, full question syntax</td></tr>
 </table>
 </section>
