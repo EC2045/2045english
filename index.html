@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eastern Calendar English — Grammar Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 @font-face {
   font-family: '2045alphabet';
@@ -22,9 +25,11 @@
   --accent2: #c8401a;
   --rule: #c8c4bc;
   --code-bg: #e8e4dd;
-  --font-display: '2045alphabet', 'Noto Sans JP', serif;
-  --font-body: 'Georgia', 'Times New Roman', serif;
-  --font-mono: 'Courier New', monospace;
+  --font-en: 'Times New Roman', Times, Georgia, serif;
+  --font-ja: 'Noto Sans JP', sans-serif;
+  --font-display: 'Times New Roman', 'Noto Sans JP', serif;
+  --font-body: 'Times New Roman', 'Noto Sans JP', serif;
+  --font-mono: 'Times New Roman', 'Noto Sans JP', serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -32,9 +37,43 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.8;
+  font-family: var(--font-en), var(--font-ja);
+  font-size: 16.5px;
+  line-height: 1.85;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
+}
+
+/* Language font rules: English = Times New Roman with ligatures, Japanese = Noto Sans JP */
+[lang="en"], .ec-text, .en-text, code, em.ec {
+  font-family: var(--font-en);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
+}
+
+html[lang="ja"] body,
+html[lang="ja"] p,
+html[lang="ja"] td,
+html[lang="ja"] th,
+html[lang="ja"] h2,
+html[lang="ja"] h3,
+html[lang="ja"] nav a,
+html[lang="ja"] .rule-box,
+html[lang="ja"] .chapter-intro,
+html[lang="ja"] .header-sub {
+  font-family: var(--font-ja);
+}
+
+html[lang="ja"] .ec-text,
+html[lang="ja"] .en-text,
+html[lang="ja"] code,
+html[lang="ja"] h1,
+html[lang="ja"] .example em,
+html[lang="ja"] td strong.ec,
+html[lang="ja"] .story-col p {
+  font-family: var(--font-en);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
 }
 
 header {
@@ -54,28 +93,57 @@ header::before {
 }
 
 .header-year {
-  font-family: var(--font-display);
+  font-family: var(--font-ja);
   font-size: 0.85rem;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.25em;
   color: var(--ink3);
   margin-bottom: 0.5rem;
 }
 
 h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-family: var(--font-en);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: normal;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   color: var(--ink);
-  line-height: 1.1;
+  line-height: 1.15;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
 }
 
 .header-sub {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink3);
   margin-top: 0.75rem;
-  letter-spacing: 0.15em;
-  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  background: var(--bg2);
+  border-radius: 4px;
+}
+
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: var(--ink2);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: var(--font-ja);
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
 }
 
 nav {
@@ -90,19 +158,18 @@ nav {
 nav ul {
   display: flex;
   list-style: none;
-  max-width: 860px;
+  max-width: 960px;
   margin: 0 auto;
   overflow-x: auto;
 }
 
 nav ul li a {
   display: block;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1.05rem;
   color: #ccc;
   text-decoration: none;
   font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  font-family: var(--font-display);
+  letter-spacing: 0.06em;
   white-space: nowrap;
   transition: color 0.15s;
 }
@@ -110,7 +177,7 @@ nav ul li a {
 nav ul li a:hover { color: #fff; }
 
 .container {
-  max-width: 760px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -123,31 +190,29 @@ section {
 section:last-child { border-bottom: none; }
 
 .section-num {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
   color: var(--accent2);
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 h2 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: normal;
+  font-size: 1.7rem;
+  font-weight: 700;
   color: var(--ink);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--rule);
 }
 
 h3 {
-  font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: normal;
+  font-weight: 700;
   color: var(--accent);
   margin: 1.5rem 0 0.75rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
 }
 
 p { margin-bottom: 1rem; color: var(--ink2); }
@@ -162,20 +227,18 @@ p { margin-bottom: 1rem; color: var(--ink2); }
 
 .rule-box strong {
   color: var(--accent);
-  font-family: var(--font-display);
   font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .example {
   background: var(--code-bg);
   border: 1px solid var(--rule);
-  padding: 0.9rem 1.1rem;
+  padding: 0.9rem 1.15rem;
   margin: 0.75rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   position: relative;
 }
 
@@ -183,47 +246,66 @@ p { margin-bottom: 1rem; color: var(--ink2); }
   font-style: normal;
   color: var(--accent2);
   font-weight: bold;
+  font-size: 1.05rem;
 }
 
 .example-label {
   font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   color: var(--ink3);
   display: block;
   margin-bottom: 0.3rem;
-  font-family: var(--font-display);
   font-style: normal;
 }
 
-.example-pair {
+.story-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin: 0.75rem 0;
+  gap: 1.25rem;
+  margin: 1rem 0;
 }
 
-@media (max-width: 560px) {
-  .example-pair { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .story-grid { grid-template-columns: 1fr; }
 }
 
-.example-bad {
-  background: #f5e8e4;
-  border: 1px solid #e8c4b8;
+.story-col {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: 1.25rem 1.4rem;
 }
 
-.example-good {
+.story-col.ec {
   background: #e4edf5;
-  border: 1px solid #b8c8e8;
+  border-color: #b8c8e8;
 }
 
-.example-bad .example-label { color: var(--accent2); }
-.example-good .example-label { color: var(--accent); }
+.story-col h4 {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.story-col p {
+  font-family: var(--font-en);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
+}
+
+.story-col p:last-child { margin-bottom: 0; }
 
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0 1.5rem;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 th {
@@ -231,10 +313,9 @@ th {
   color: #fff;
   padding: 0.6rem 0.9rem;
   text-align: left;
-  font-family: var(--font-display);
-  font-weight: normal;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
 }
 
 td {
@@ -246,33 +327,31 @@ td {
 tr:nth-child(even) td { background: var(--bg2); }
 
 code {
-  font-family: var(--font-mono);
+  font-family: var(--font-en);
   background: var(--code-bg);
-  padding: 0.1em 0.4em;
-  font-size: 0.88em;
+  padding: 0.08em 0.35em;
+  font-size: 0.98em;
   border: 1px solid var(--rule);
   color: var(--accent2);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
 }
 
 .tag {
   display: inline-block;
-  font-family: var(--font-display);
   font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  padding: 0.2em 0.6em;
+  letter-spacing: 0.1em;
+  padding: 0.18em 0.55em;
   border-radius: 2px;
   vertical-align: middle;
-  margin-left: 0.4em;
+  margin-left: 0.3rem;
 }
 
-.tag-abolished { background: #f5e8e4; color: var(--accent2); border: 1px solid #e8c4b8; }
-.tag-retained  { background: #e4edf5; color: var(--accent);  border: 1px solid #b8c8e8; }
-.tag-new       { background: #e4f5e8; color: #2a6e3f;       border: 1px solid #b8e8c4; }
+.tag-new { background: #e4f5e8; color: #2a6e3f; border: 1px solid #b8e8c4; }
 
 .chapter-intro {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--ink3);
-  font-style: italic;
   margin-bottom: 1.5rem;
   border-bottom: 1px dashed var(--rule);
   padding-bottom: 1rem;
@@ -280,45 +359,14 @@ code {
 
 footer {
   background: var(--ink);
-  color: #888;
+  color: #999;
   text-align: center;
   padding: 2rem;
   font-size: 0.8rem;
-  font-family: var(--font-display);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 footer span { color: #fff; }
-
-.toc {
-  background: var(--bg2);
-  border: 1px solid var(--rule);
-  padding: 1.5rem;
-  margin: 2rem 0;
-}
-
-.toc-title {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  color: var(--ink3);
-  margin-bottom: 1rem;
-}
-
-.toc ol {
-  padding-left: 1.2rem;
-  color: var(--ink2);
-  font-size: 0.9rem;
-}
-
-.toc li { margin-bottom: 0.3rem; }
-
-.toc a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.toc a:hover { text-decoration: underline; }
 
 .summary-table {
   border: 2px solid var(--ink);
@@ -333,197 +381,262 @@ footer span { color: #fff; }
 <body>
 <header><div class="container">
 <div class="header-year">東暦 2045 — LINGUISTIC REFERENCE</div>
-<h1>Eastern Calendar English</h1>
-<div class="header-sub">Scottish English-based Pronunciation · Regularized Grammar</div>
+<h1 lang="en">Eastern Calendar English</h1>
+<div class="header-sub" data-ja="スコットランド英語基準の発音・ローマ字風の規則的正書法・話者視点の文法" data-en="Scottish English-based Pronunciation · Regularized Grammar">スコットランド英語基準の発音・ローマ字風の規則的正書法・話者視点の文法</div>
+<div class="lang-switch" role="group" aria-label="Language / 言語">
+  <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+  <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+</div>
 </div></header>
+
 <nav><ul>
-<li><a href="#overview">Overview</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#spelling">Spelling</a></li><li><a href="#syntax">Syntax</a></li><li><a href="#verbs">Verbs</a></li><li><a href="#past">Past</a></li><li><a href="#voice">Voice</a></li><li><a href="#future">Future</a></li><li><a href="#colloquial">Colloquial</a></li><li><a href="#examples">Examples</a></li><li><a href="#summary">Summary</a></li>
+<li><a href="#overview" data-ja="概要" data-en="Overview">概要</a></li>
+<li><a href="#sounds" data-ja="発音" data-en="Sounds">発音</a></li>
+<li><a href="#spelling" data-ja="綴り" data-en="Spelling">綴り</a></li>
+<li><a href="#syntax" data-ja="語順" data-en="Syntax">語順</a></li>
+<li><a href="#verbs" data-ja="動詞" data-en="Verbs">動詞</a></li>
+<li><a href="#past" data-ja="過去形" data-en="Past">過去形</a></li>
+<li><a href="#voice" data-ja="態・hook" data-en="Voice">態・hook</a></li>
+<li><a href="#future" data-ja="未来・否定" data-en="Future">未来・否定</a></li>
+<li><a href="#colloquial" data-ja="口語・慣用形" data-en="Colloquial">口語・慣用形</a></li>
+<li><a href="#examples" data-ja="例文" data-en="Examples">例文</a></li>
+<li><a href="#story" data-ja="物語" data-en="Story">物語</a></li>
+<li><a href="#summary" data-ja="一覧表" data-en="Summary">一覧表</a></li>
 </ul></nav>
+
 <div class="container">
 <section id="overview">
-<span class="section-num">§ 0</span><h2>Overview</h2>
-<p class="chapter-intro">Eastern Calendar English is an English-based language with regularized spelling and a speaker-aware verb system. Its pronunciation reference is Scottish English, while its grammar and orthography are independently developed.</p>
-<div class="rule-box"><strong>DESIGN PRINCIPLES</strong> Use a mostly phonemic spelling system, retain the Latin alphabet with the additional letter þ, regularize grammar, and let verb endings encode person and viewpoint. Established spoken forms such as wanna, gonna, hafta, kinda, dija, aint, innit, and dunno are accepted as standard grammar.</div>
-<p>The specification is a working standard. Where a complete rule has not yet been decided, the page marks it as open instead of inventing details.</p>
+<span class="section-num">§ 0</span>
+<h2 data-ja="概要" data-en="Overview">概要</h2>
+<p class="chapter-intro" data-ja="Eastern Calendar English（東暦英語）は、規則化された綴りと話者の立場を反映する動詞活用を持つ英語系言語です。発音基準にはスコットランド英語を採用し、文法と正書法は独自に整備されています。" data-en="Eastern Calendar English is an English-based language with regularized spelling and a speaker-aware verb system. Its pronunciation reference is Scottish English, while its grammar and orthography are independently developed.">Eastern Calendar English（東暦英語）は、規則化された綴りと話者の立場を反映する動詞活用を持つ英語系言語です。発音基準にはスコットランド英語を採用し、文法と正書法は独自に整備されています。</p>
+<div class="rule-box"><strong data-ja="設計原則" data-en="DESIGN PRINCIPLES">設計原則</strong><span data-ja="発音に近いローマ字風の綴りを採用し、ラテン文字に加えて þ を用います。マジック e は廃止し（代名詞・疑問詞を除く）、動詞語尾で人称と話者視点を表します。wanna / gonna / hafta / kinda / dija / aint / innit / dunno といった定着した口語形を標準文法として採用しています。" data-en="Use a mostly phonemic spelling system, retain the Latin alphabet with the additional letter þ, remove magic e outside pronouns and question words, and let verb endings encode person and viewpoint. Established spoken forms such as wanna, gonna, hafta, kinda, dija, aint, innit, and dunno are accepted as standard grammar.">発音に近いローマ字風の綴りを採用し、ラテン文字に加えて þ を用います。マジック e は廃止し（代名詞・疑問詞を除く）、動詞語尾で人称と話者視点を表します。wanna / gonna / hafta / kinda / dija / aint / innit / dunno といった定着した口語形を標準文法として採用しています。</span></div>
+<p data-ja="このページは現在策定中の作業仕様書です。未決定の領域は勝手に補完せず、未定義（Open）として明記しています。" data-en="This specification is a working standard. Where a complete rule has not yet been decided, the page marks it as open instead of inventing details.">このページは現在策定中の作業仕様書です。未決定の領域は勝手に補完せず、未定義（Open）として明記しています。</p>
 </section>
+
 <section id="sounds">
-<span class="section-num">§ 1</span><h2>Pronunciation and Sounds</h2>
-<p class="chapter-intro">Scottish Standard English (SSE) is the pronunciation reference: a rhotic system with monophthongal FACE/GOAT vowels, merged LOT/THOUGHT and FOOT/GOOSE pairs, and no separate phonemic schwa /ə/.</p>
-<h3>Basic vowel letters (monophthongs)</h3>
-<table><tr><th>Spelling</th><th>SSE-based IPA</th><th>Corresponding English sets</th><th>Examples</th></tr>
-<tr><td><strong>a</strong></td><td>/a/ (word-final / unstressed: [a])</td><td>TRAP, BATH, PALM, commA</td><td>hav, am, dinar, ma</td></tr>
-<tr><td><strong>e</strong></td><td>/ɛ ~ e/</td><td>DRESS, FACE (monophthong)</td><td>þe, meet</td></tr>
-<tr><td><strong>i</strong></td><td>/ɪ ~ i/</td><td>KIT, FLEECE, happY (also <code>y</code>)</td><td>movi, kuik, leizy</td></tr>
-<tr><td><strong>o</strong></td><td>/ɔ ~ o/</td><td>LOT, CLOTH, THOUGHT, GOAT</td><td>dog, foks, noll</td></tr>
-<tr><td><strong>u</strong></td><td>/ʉ ~ u/ (STRUT: /ʌ ~ u/)</td><td>FOOT, GOOSE, STRUT</td><td>dunno, jump</td></tr>
+<span class="section-num">§ 1</span>
+<h2 data-ja="発音と音韻（IPA対応表）" data-en="Pronunciation and Sounds">発音と音韻（IPA対応表）</h2>
+<p class="chapter-intro" data-ja="発音基準はスコットランド標準英語（SSE）です。R音性（rhotic）で、FACE/GOAT は単母音化し、LOT/THOUGHT・FOOT/GOOSE が統合されており、独立した音素シュワ /ə/ を置きません。" data-en="Scottish Standard English (SSE) is the pronunciation reference: a rhotic system with monophthongal FACE/GOAT vowels, merged LOT/THOUGHT and FOOT/GOOSE pairs, and no separate phonemic schwa /ə/.">発音基準はスコットランド標準英語（SSE）です。R音性（rhotic）で、FACE/GOAT は単母音化し、LOT/THOUGHT・FOOT/GOOSE が統合されており、独立した音素シュワ /ə/ を置きません。</p>
+
+<h3 data-ja="基本母音字（単母音）" data-en="Basic vowel letters (monophthongs)">基本母音字（単母音）</h3>
+<table><tr><th data-ja="綴り" data-en="Spelling">綴り</th><th data-ja="SSE基準 IPA" data-en="SSE-based IPA">SSE基準 IPA</th><th data-ja="対応する語彙群" data-en="Corresponding sets">対応する語彙群</th><th data-ja="例" data-en="Examples">例</th></tr>
+<tr><td><strong class="ec">a</strong></td><td class="ec-text">/a/ (word-final: [a])</td><td class="ec-text">TRAP, BATH, PALM, commA</td><td class="ec-text">hav, am, dinar, ma</td></tr>
+<tr><td><strong class="ec">e</strong></td><td class="ec-text">/ɛ ~ e/</td><td class="ec-text">DRESS, FACE</td><td class="ec-text">þe, meet</td></tr>
+<tr><td><strong class="ec">i</strong></td><td class="ec-text">/ɪ ~ i/</td><td class="ec-text">KIT, FLEECE, happY (<code>y</code>)</td><td class="ec-text">movi, kuik, leizy</td></tr>
+<tr><td><strong class="ec">o</strong></td><td class="ec-text">/ɔ ~ o/</td><td class="ec-text">LOT, CLOTH, THOUGHT, GOAT</td><td class="ec-text">dog, foks, noll</td></tr>
+<tr><td><strong class="ec">u</strong></td><td class="ec-text">/ʉ ~ u/ (STRUT: /ʌ ~ u/)</td><td class="ec-text">FOOT, GOOSE, STRUT</td><td class="ec-text">dunno, jump</td></tr>
 </table>
-<div class="rule-box"><strong>NO-SCHWA RULE &amp; WORD-FINAL -a</strong>
-Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels retain their written vowel quality. In particular, word-final <code>-a</code> — including <code>ma</code>, <code>wanna</code>, <code>gonna</code>, <code>gotta</code>, <code>hafta</code>, <code>kinda</code>, <code>sorta</code>, <code>outta</code>, <code>lotta</code>, <code>dija</code>, and <code>whatcha</code> — is pronounced clearly as /a/, not reduced to /ə/.</div>
-<h3>Diphthongs</h3>
-<p>Because Scottish English is rhotic and realizes FACE/GOAT as monophthongs, RP centering diphthongs (NEAR, SQUARE, NORTH, FORCE, CURE) are written as a basic vowel + <code>r</code>. Only three primary diphthong spellings are required.</p>
-<table><tr><th>Spelling</th><th>IPA</th><th>Corresponding English set</th><th>Examples</th></tr>
-<tr><td><strong>ai</strong></td><td>/aɪ ~ ʌi/</td><td>PRICE</td><td>taim, dai, fainal, nais, laivka</td></tr>
-<tr><td><strong>au / ow</strong></td><td>/ʌʉ ~ aʊ/</td><td>MOUTH</td><td>brown, outta, boutta</td></tr>
-<tr><td><strong>oi / oy</strong></td><td>/ɔɪ ~ ɔe/</td><td>CHOICE</td><td>boy, noise</td></tr>
+
+<div class="rule-box"><strong data-ja="シュワなし規則と語末 -a" data-en="NO-SCHWA RULE &amp; WORD-FINAL -a">シュワなし規則と語末 -a</strong><span data-ja="独立したシュワ /ə/ を設けず、強勢のない母音も綴り通りに発音します。特に ma、wanna、gonna、gotta、hafta、kinda、sorta、outta、lotta、dija、whatcha などの語末 -a は /ə/ に弱めず、明瞭に /a/ と読みます。" data-en="Eastern Calendar English has no separate phonemic schwa /ə/. Unstressed vowels retain their written vowel quality. Word-final -a — including ma, wanna, gonna, gotta, hafta, kinda, sorta, outta, lotta, dija, and whatcha — is pronounced clearly as /a/, not reduced to /ə/.">独立したシュワ /ə/ を設けず、強勢のない母音も綴り通りに発音します。特に ma、wanna、gonna、gotta、hafta、kinda、sorta、outta、lotta、dija、whatcha などの語末 -a は /ə/ に弱めず、明瞭に /a/ と読みます。</span></div>
+
+<h3 data-ja="二重母音" data-en="Diphthongs">二重母音</h3>
+<table><tr><th data-ja="綴り" data-en="Spelling">綴り</th><th data-ja="IPA" data-en="IPA">IPA</th><th data-ja="対応する語彙群" data-en="Corresponding set">対応する語彙群</th><th data-ja="例" data-en="Examples">例</th></tr>
+<tr><td><strong class="ec">ai</strong></td><td class="ec-text">/aɪ ~ ʌi/</td><td class="ec-text">PRICE</td><td class="ec-text">taim, dai, fainal, nais, laivka</td></tr>
+<tr><td><strong class="ec">ei</strong></td><td class="ec-text">/eɪ ~ e/</td><td class="ec-text">FACE (long/glide)</td><td class="ec-text">weik, teik, treid, leizy</td></tr>
+<tr><td><strong class="ec">au / ow</strong></td><td class="ec-text">/ʌʉ ~ aʊ/</td><td class="ec-text">MOUTH</td><td class="ec-text">brown, haus, outta, boutta</td></tr>
+<tr><td><strong class="ec">oi / oy</strong></td><td class="ec-text">/ɔɪ ~ ɔe/</td><td class="ec-text">CHOICE</td><td class="ec-text">boy, noise</td></tr>
 </table>
-<p>The orthographic form <code>ee</code> may appear in established spellings (e.g., <code>peepol</code>, <code>sleep</code>, <code>meet</code>) for /i/, and <code>ou</code> appears in word-final reduced syllabic forms such as <code>appou</code>. Legacy <code>æ</code> in <code>bræd</code> is flagged for future alignment with <code>e</code> or <code>a</code>.</p>
-<h3>Dental fricatives</h3>
-<table><tr><th>Spelling</th><th>IPA</th><th>Example</th></tr><tr><td><strong>th</strong></td><td>/θ/</td><td>think</td></tr><tr><td><strong>þ</strong></td><td>/ð/</td><td>þe</td></tr></table>
-<p><code>th</code> is voiceless, while <code>þ</code> is voiced. <code>r</code> is rhotic (pronounced in all positions, including syllable-finally as in <code>dinar</code> and <code>forever</code>).</p>
+
+<h3 data-ja="歯摩擦音" data-en="Dental fricatives">歯摩擦音</h3>
+<table><tr><th data-ja="綴り" data-en="Spelling">綴り</th><th data-ja="IPA" data-en="IPA">IPA</th><th data-ja="例" data-en="Example">例</th></tr>
+<tr><td><strong class="ec">th</strong></td><td class="ec-text">/θ/</td><td class="ec-text">think</td></tr>
+<tr><td><strong class="ec">þ</strong></td><td class="ec-text">/ð/</td><td class="ec-text">þe</td></tr>
+</table>
+<p data-ja="th は無声音 /θ/、þ は有声音 /ð/ です。r はすべての位置で発音します（dinar、forever など）。" data-en="th is voiceless /θ/, while þ is voiced /ð/. r is rhotic and pronounced in all positions (e.g., dinar, forever).">th は無声音 /θ/、þ は有声音 /ð/ です。r はすべての位置で発音します（dinar、forever など）。</p>
 </section>
+
 <section id="spelling">
-<span class="section-num">§ 2</span><h2>Spelling Rules</h2>
-<p class="chapter-intro">Spelling is guided by pronunciation, with predictable letter-to-sound correspondences preferred over historical English spelling.</p>
-<table><tr><th>Input spelling</th><th>Eastern Calendar English</th><th>Rule</th></tr>
-<tr><td>q</td><td><strong>k</strong></td><td>q → k</td></tr>
-<tr><td>c</td><td><strong>k</strong></td><td>c → k</td></tr>
-<tr><td>x</td><td><strong>ks</strong></td><td>x → ks</td></tr>
-<tr><td>th / voiced th</td><td><strong>th / þ</strong></td><td>Distinguish voicing</td></tr>
+<span class="section-num">§ 2</span>
+<h2 data-ja="綴り規則" data-en="Spelling Rules">綴り規則</h2>
+<p class="chapter-intro" data-ja="歴史的な綴りよりも、発音と文字の予測可能な対応を優先します。" data-en="Spelling is guided by pronunciation, with predictable letter-to-sound correspondences preferred over historical English spelling.">歴史的な綴りよりも、発音と文字の予測可能な対応を優先します。</p>
+<table><tr><th data-ja="元の綴り" data-en="Input spelling">元の綴り</th><th data-ja="東暦英語" data-en="Eastern Calendar English">東暦英語</th><th data-ja="規則" data-en="Rule">規則</th></tr>
+<tr><td class="ec-text">q</td><td><strong class="ec">k</strong></td><td class="ec-text">q → k</td></tr>
+<tr><td class="ec-text">c</td><td><strong class="ec">k</strong></td><td class="ec-text">c → k</td></tr>
+<tr><td class="ec-text">x</td><td><strong class="ec">ks</strong></td><td class="ec-text">x → ks</td></tr>
+<tr><td class="ec-text">th / voiced th</td><td><strong class="ec">th / þ</strong></td><td data-ja="有声・無声を区別" data-en="Distinguish voicing">有声・無声を区別</td></tr>
 </table>
-<div class="rule-box"><strong>NO MAGIC E (ROMAJI-LIKE SPELLING)</strong>
-For all parts of speech <em>except pronouns and question words</em> (e.g., <code>I</code>, <code>you</code>, <code>he</code>, <code>she</code>, <code>they</code>, <code>what</code>, <code>how</code>, <code>who</code>), words are spelled transparently as pronounced, similar to romaji. Silent / magic <code>e</code> is removed (e.g., <code>time → taim</code>, <code>nice → nais</code>, <code>have → hav</code>, <code>die → dai</code>).</div>
-<h3>Vowels and word endings</h3>
-<p>The five vowel letters are <code>a e i o u</code>. Diphthongs are represented by vowel combinations (<code>ai</code>, <code>au/ow</code>, <code>oi/oy</code>). The letter <code>y</code> is common at the ends of words, as in <code>kuestyen</code> and <code>leizy</code>.</p>
-<h3>Examples</h3>
+
+<div class="rule-box"><strong data-ja="マジック e 廃止・ローマ字読み方針" data-en="NO MAGIC E (ROMAJI-LIKE SPELLING)">マジック e 廃止・ローマ字読み方針</strong><span data-ja="代名詞と疑問詞（I, you, he, she, they, what, how, who など）を除くすべての品詞で、ローマ字のように発音通りへ綴り直します。読まないマジック e は削除し、長音や二重母音は ai / ei / au などとして明示します（例：time → taim、wake → weik、take → teik、nice → nais、have → hav、die → dai）。" data-en="For all parts of speech except pronouns and question words (e.g., I, you, he, she, they, what, how, who), words are spelled transparently as pronounced, similar to romaji. Silent / magic e is removed, and diphthongs are written directly (e.g., time → taim, wake → weik, take → teik, nice → nais, have → hav, die → dai).">代名詞と疑問詞（I, you, he, she, they, what, how, who など）を除くすべての品詞で、ローマ字のように発音通りへ綴り直します。読まないマジック e は削除し、長音や二重母音は ai / ei / au などとして明示します（例：time → taim、wake → weik、take → teik、nice → nais、have → hav、die → dai）。</span></div>
+
+<h3 data-ja="主な置換例" data-en="Regularized word examples">主な置換例</h3>
 <div class="example"><span class="example-label">REGULARIZED WORDS</span>
-<em>time → taim</em><br><em>have → hav</em><br><em>final → fainal</em><br><em>question → kuestyen</em><br><em>apple → appou</em><br><em>bread → bræd</em><br><em>die → dai</em><br><em>nice → nais</em><br><em>dinner → dinar</em><br><em>the → þe</em>
+<em>time → taim</em> &nbsp;·&nbsp; <em>wake → weik</em> &nbsp;·&nbsp; <em>take → teik</em> &nbsp;·&nbsp; <em>trade → treid</em><br>
+<em>have → hav</em> &nbsp;·&nbsp; <em>final → fainal</em> &nbsp;·&nbsp; <em>question → kuestyen</em> &nbsp;·&nbsp; <em>apple → appou</em><br>
+<em>bread → bræd</em> &nbsp;·&nbsp; <em>die → dai</em> &nbsp;·&nbsp; <em>nice → nais</em> &nbsp;·&nbsp; <em>dinner → dinar</em> &nbsp;·&nbsp; <em>the → þe</em>
 </div>
-<div class="rule-box"><strong>ORTHOGRAPHY ENGINE</strong> The intended conversion pipeline is English word or text → SSE IPA pronunciation → Eastern Calendar English grapheme rules. A future converter should preserve grammatical morphemes such as -ka, -k, -s, -ed, and -ten rather than blindly respelling them.</div>
+<div class="rule-box"><strong data-ja="変換パイプライン構想" data-en="ORTHOGRAPHY ENGINE">変換パイプライン構想</strong><span data-ja="元の英語 → SSE IPA → 東暦英語の綴り規則 の順で変換します。将来の自動変換ツールでは -ka / -k / -s / -ed / -ten などの文法形態素を潰さずに保持します。" data-en="The intended conversion pipeline is English word or text → SSE IPA pronunciation → Eastern Calendar English grapheme rules, preserving grammatical morphemes such as -ka, -k, -s, -ed, and -ten.">元の英語 → SSE IPA → 東暦英語の綴り規則 の順で変換します。将来の自動変換ツールでは -ka / -k / -s / -ed / -ten などの文法形態素を潰さずに保持します。</span></div>
 </section>
+
 <section id="syntax">
-<span class="section-num">§ 3</span><h2>Word Order</h2>
-<p class="chapter-intro">The main word order is Subject–Verb–Object (SVO).</p>
-<div class="example"><span class="example-label">SVO PATTERN</span><em>Subject + Verb + Object</em><br>The subject comes first, followed by the verb and then the object.</div>
-<p>Other constructions may allow different orders for emphasis or special grammatical purposes, but SVO is the main/default pattern. Explicit subject pronouns may be omitted when person is clear from the verb or copula (e.g., <code>am Ritsuto</code>).</p>
+<span class="section-num">§ 3</span>
+<h2 data-ja="語順" data-en="Word Order">語順</h2>
+<p class="chapter-intro" data-ja="基本語順は主語–動詞–目的語（SVO）です。" data-en="The main word order is Subject–Verb–Object (SVO).">基本語順は主語–動詞–目的語（SVO）です。</p>
+<div class="example"><span class="example-label">SVO PATTERN</span><em>Subject + Verb + Object</em><br><span data-ja="動詞やコピュラから人称が明らかな場合、主語代名詞は省略できます（例：am Ritsuto）。" data-en="Explicit subject pronouns may be omitted when person is clear from the verb or copula (e.g., am Ritsuto).">動詞やコピュラから人称が明らかな場合、主語代名詞は省略できます（例：am Ritsuto）。</span></div>
 </section>
+
 <section id="verbs">
-<span class="section-num">§ 4</span><h2>Verb Conjugation</h2>
-<p class="chapter-intro">The base form is also the imperative. Finite verbs take a person ending; singular and plural are not distinguished by these endings.</p>
-<table><tr><th>Person / viewpoint</th><th>Ending</th><th>Example</th></tr>
-<tr><td>First person; speaker included</td><td><strong>-ka</strong></td><td>watchka</td></tr>
-<tr><td>Second person</td><td><strong>-k</strong></td><td>watchk</td></tr>
-<tr><td>Third person; speaker outside group</td><td><strong>-s</strong></td><td>watchs</td></tr>
+<span class="section-num">§ 4</span>
+<h2 data-ja="動詞活用と人称視点" data-en="Verb Conjugation">動詞活用と人称視点</h2>
+<p class="chapter-intro" data-ja="原形は命令形も兼ねます。定形動詞には人称語尾が付き、単数・複数は語尾で区別しません。" data-en="The base form is also the imperative. Finite verbs take a person ending; singular and plural are not distinguished by these endings.">原形は命令形も兼ねます。定形動詞には人称語尾が付き、単数・複数は語尾で区別しません。</p>
+<table><tr><th data-ja="人称・視点" data-en="Person / viewpoint">人称・視点</th><th data-ja="語尾" data-en="Ending">語尾</th><th data-ja="例" data-en="Example">例</th></tr>
+<tr><td data-ja="1人称（話者を含む集団）" data-en="First person; speaker included">1人称（話者を含む集団）</td><td><strong class="ec">-ka</strong></td><td class="ec-text">watchka</td></tr>
+<tr><td data-ja="2人称" data-en="Second person">2人称</td><td><strong class="ec">-k</strong></td><td class="ec-text">watchk</td></tr>
+<tr><td data-ja="3人称（話者が外側の集団）" data-en="Third person; speaker outside group">3人称（話者が外側の集団）</td><td><strong class="ec">-s</strong></td><td class="ec-text">watchs</td></tr>
 </table>
-<p>When the speaker is part of the subject group, the first-person ending <code>-ka</code> is used, even with a plural subject such as “people”. If the speaker is outside that group, third-person <code>-s</code> is used. Number is inferred from context.</p>
-<div class="example"><span class="example-label">BASE FORM / IMPERATIVE</span><em>Sleep.</em> — “Sleep!”</div>
+<p data-ja="主語が “people” のような複数名詞でも、話者自身がその集団に含まれるなら -ka、外側から語るなら -s を使います。" data-en="When the speaker belongs to the subject group, first-person -ka is used even with plural nouns like “people”; when outside that group, third-person -s is used.">主語が “people” のような複数名詞でも、話者自身がその集団に含まれるなら -ka、外側から語るなら -s を使います。</p>
 </section>
+
 <section id="past">
-<span class="section-num">§ 5</span><h2>Past Tense</h2>
-<p class="chapter-intro">The past marker <code>-ed</code> is added after the person ending. Person marking is retained in the past tense.</p>
-<div class="rule-box"><strong>FORMATION</strong> Verb stem + person ending + <code>-ed</code></div>
-<table><tr><th>Form</th><th>Meaning</th></tr>
-<tr><td><strong>watchkaed</strong></td><td>I saw / I watched</td></tr>
-<tr><td>watchked</td><td>You saw / watched</td></tr>
-<tr><td>watchsed</td><td>They / he / she saw / watched</td></tr>
+<span class="section-num">§ 5</span>
+<h2 data-ja="過去形" data-en="Past Tense">過去形</h2>
+<div class="rule-box"><strong data-ja="形成規則" data-en="FORMATION">形成規則</strong><span data-ja="動詞語幹 + 人称語尾 + -ed（例：watch + ka + ed → watchkaed）" data-en="Verb stem + person ending + -ed (e.g., watch + ka + ed → watchkaed)">動詞語幹 + 人称語尾 + -ed（例：watch + ka + ed → watchkaed）</span></div>
+<table><tr><th data-ja="活用形" data-en="Form">活用形</th><th data-ja="意味" data-en="Meaning">意味</th></tr>
+<tr><td><strong class="ec">watchkaed</strong></td><td data-ja="私は見た／私たちは見た" data-en="I / we saw">私は見た／私たちは見た</td></tr>
+<tr><td class="ec-text">watchked</td><td data-ja="あなたは見た" data-en="You saw">あなたは見た</td></tr>
+<tr><td class="ec-text">watchsed</td><td data-ja="彼／彼女／彼らは見た" data-en="He / she / they saw">彼／彼女／彼らは見た</td></tr>
 </table>
-<div class="example"><span class="example-label">EXAMPLE</span><em>watchkaed</em><br>“I saw.”</div>
-<p>The suffix order is person first, past second: <code>watch + ka + ed → watchkaed</code>.</p>
 </section>
+
 <section id="voice">
-<span class="section-num">§ 6</span><h2>Hook and Passive / Coercive Voice</h2>
-<p class="chapter-intro"><code>hook</code> is a verb related to seeing, but it carries an involuntary or unwanted nuance: seeing something one does not want to see, being made to watch, or ending up having to watch.</p>
-<h3>hook</h3>
-<p>Unlike neutral <code>watch</code>, <code>hook</code> can describe an unwanted viewing experience or a situation where the subject is compelled by circumstances to see something.</p>
-<h3>-ten</h3>
-<p><code>-ten</code> is a passive / caused-to-experience marker. The supplied form <code>hookaten</code> expresses a sense like “was made to watch” or “was forced to see”. The user's segmentation is recorded as <code>hook + ka + ten</code>; the surface spelling and exact boundary rules remain to be formalized.</p>
-<div class="example"><span class="example-label">UNWANTED / COMPELLED VIEWING</span><em>hookaten</em><br>“Was made to watch”; “was forced to see.”</div>
-<div class="example"><span class="example-label">NATURAL-LANGUAGE EXAMPLE</span><em>ma hooka the movi wiþ him</em><br>“I ended up having to watch a movie I didn't want to see with him.”</div>
-<p>The sentence expresses an unwanted outcome or obligation, not simply a voluntary plan to watch a movie together.</p>
+<span class="section-num">§ 6</span>
+<h2 data-ja="hook と受動・強制（-ten）" data-en="Hook and Passive / Coercive Voice">hook と受動・強制（-ten）</h2>
+<p data-ja="hook は「見る」に近い動詞ですが、見たくないものを見てしまう・見させられるといった非自発的・不本意なニュアンスを持ちます。-ten は受動・強制体験マーカーです。" data-en="hook describes involuntary or unwanted seeing. -ten is a passive / caused-to-experience marker.">hook は「見る」に近い動詞ですが、見たくないものを見てしまう・見させられるといった非自発的・不本意なニュアンスを持ちます。-ten は受動・強制体験マーカーです。</p>
+<div class="example"><span class="example-label">UNWANTED / COMPELLED VIEWING</span><em>hookaten</em><br><span data-ja="「無理に見させられた」「見たくなかったが見る羽目になった」（hook + ka + ten）" data-en="“Was made to watch” / “was forced to see” (hook + ka + ten).">「無理に見させられた」「見たくなかったが見る羽目になった」（hook + ka + ten）</span></div>
+<div class="example"><span class="example-label">NATURAL-LANGUAGE EXAMPLE</span><em>ma hooka þe movi wiþ him</em><br><span data-ja="「彼と見たくない映画を見る羽目になってしまった」" data-en="“I ended up having to watch a movie I didn't want to see with him.”">「彼と見たくない映画を見る羽目になってしまった」</span></div>
 </section>
+
 <section id="future">
-<span class="section-num">§ 7</span><h2>Future and Negation</h2>
-<h3>ma — general future</h3><p><code>ma</code> is the general future marker, broadly comparable to “going to”. The following verb keeps its person ending.</p>
-<h3>will — modal</h3><p><code>will</code> retains its ordinary modal use. The verb remains person-marked.</p>
-<h3>noll — determined future</h3><p><code>noll</code> expresses an externally imposed, determined, fated, or unavoidable future.</p>
-<div class="example"><span class="example-label">FATE / DESTINY</span><em>Peepol noll daika.</em><br>“People are destined to die.”</div>
-<h3>not — negation</h3><p><code>not</code> modifies the verb directly, rather than negating the future marker itself.</p>
-<div class="example"><span class="example-label">NEGATED VERB</span><em>Peepol noll not laivka forever.</em><br>“People won't live forever” / “People cannot live forever.”</div>
+<span class="section-num">§ 7</span>
+<h2 data-ja="未来マーカーと否定" data-en="Future and Negation">未来マーカーと否定</h2>
+<table><tr><th data-ja="語" data-en="Marker">語</th><th data-ja="意味・働き" data-en="Function">意味・働き</th><th data-ja="備考" data-en="Notes">備考</th></tr>
+<tr><td><strong class="ec">ma</strong></td><td data-ja="一般未来（going to 相当）" data-en="General future">一般未来（going to 相当）</td><td data-ja="後続動詞の人称語尾を維持" data-en="Following verb stays inflected">後続動詞の人称語尾を維持</td></tr>
+<tr><td><strong class="ec">will</strong></td><td data-ja="通常の法助動詞的未来" data-en="Ordinary modal future">通常の法助動詞的未来</td><td data-ja="後続動詞の人称語尾を維持" data-en="Following verb stays inflected">後続動詞の人称語尾を維持</td></tr>
+<tr><td><strong class="ec">noll</strong></td><td data-ja="外部から決まった運命・不可避の未来" data-en="Externally determined / fated future">外部から決まった運命・不可避の未来</td><td class="ec-text">Peepol noll daika.</td></tr>
+<tr><td><strong class="ec">not</strong></td><td data-ja="動詞を直接否定" data-en="Directly negates the verb">動詞を直接否定</td><td class="ec-text">Peepol noll not laivka forever.</td></tr>
+</table>
 </section>
+
 <section id="colloquial">
-<span class="section-num">§ 8</span><h2>Colloquial and Grammaticalized Forms</h2>
-<p class="chapter-intro">Established spoken contractions and fused forms are accepted as standard grammar rather than treated as informal errors.</p>
-<h3>to-fused semi-modals</h3>
-<p>When <code>to</code> merges with a preceding verb or expression before another verb, the fused form is standard. The following verb retains its person ending where applicable.</p>
-<table><tr><th>Form</th><th>Origin / meaning</th></tr>
-<tr><td><strong>wanna</strong></td><td>want to</td></tr>
-<tr><td><strong>gonna</strong></td><td>going to</td></tr>
-<tr><td><strong>gotta</strong></td><td>got to</td></tr>
-<tr><td><strong>hafta</strong></td><td>have to / obligation</td></tr>
-<tr><td><strong>usta</strong></td><td>used to</td></tr>
-<tr><td><strong>supposta</strong></td><td>supposed to</td></tr>
-<tr><td><strong>oughta</strong></td><td>ought to</td></tr>
-<tr><td><strong>tryna</strong></td><td>trying to</td></tr>
-<tr><td><strong>finna</strong></td><td>fixing to / about to</td></tr>
-<tr><td><strong>boutta</strong></td><td>about to</td></tr>
+<span class="section-num">§ 8</span>
+<h2 data-ja="口語・文法化フォーム" data-en="Colloquial and Grammaticalized Forms">口語・文法化フォーム</h2>
+<p class="chapter-intro" data-ja="日常会話で定着した縮約形・融合形を、崩れた表現ではなく標準文法として採用しています。" data-en="Established spoken contractions and fused forms are accepted as standard grammar rather than treated as informal errors.">日常会話で定着した縮約形・融合形を、崩れた表現ではなく標準文法として採用しています。</p>
+
+<h3 data-ja="to 融合型（半助動詞）" data-en="to-fused semi-modals">to 融合型（半助動詞）</h3>
+<p class="ec-text"><code>wanna</code> &nbsp; <code>gonna</code> &nbsp; <code>gotta</code> &nbsp; <code>hafta</code> &nbsp; <code>usta</code> &nbsp; <code>supposta</code> &nbsp; <code>oughta</code> &nbsp; <code>tryna</code> &nbsp; <code>finna</code> &nbsp; <code>boutta</code></p>
+
+<h3 data-ja="of 融合型" data-en="of-fused forms">of 融合型</h3>
+<p class="ec-text"><code>kinda</code> &nbsp; <code>sorta</code> &nbsp; <code>outta</code> &nbsp; <code>lotta</code></p>
+
+<h3 data-ja="文法化した機能語" data-en="Grammaticalized functional forms">文法化した機能語</h3>
+<table><tr><th data-ja="形" data-en="Form">形</th><th data-ja="働き" data-en="Function">働き</th><th data-ja="状態" data-en="Status">状態</th></tr>
+<tr><td><strong class="ec">dija</strong></td><td data-ja="過去・2人称・疑問（did you 由来）" data-en="Past second-person interrogative (from “did you”)">過去・2人称・疑問（did you 由来）</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong class="ec">whatcha</strong></td><td data-ja="What are / have you" data-en="What are / have you">What are / have you</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong class="ec">ion</strong></td><td data-ja="I don't" data-en="I don't">I don't</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong class="ec">aint</strong></td><td data-ja="否定コピュラ・助動詞（アポストロフィなし）" data-en="Negative copula / auxiliary (no apostrophe)">否定コピュラ・助動詞（アポストロフィなし）</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
+<tr><td><strong class="ec">innit</strong></td><td data-ja="文末の万能付加疑問・確認タグ" data-en="General sentence-final confirmation tag">文末の万能付加疑問・確認タグ</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
 </table>
-<h3>of-fused forms</h3>
-<p>Common reduced expressions containing <code>of</code> are accepted as single lexical items.</p>
-<table><tr><th>Form</th><th>Origin / meaning</th></tr>
-<tr><td><strong>kinda</strong></td><td>kind of</td></tr>
-<tr><td><strong>sorta</strong></td><td>sort of</td></tr>
-<tr><td><strong>outta</strong></td><td>out of</td></tr>
-<tr><td><strong>lotta</strong></td><td>a lot of</td></tr>
-</table>
-<h3>Grammaticalized functional forms</h3>
-<table><tr><th>Form</th><th>Function</th><th>Status</th></tr>
-<tr><td><strong>dija</strong></td><td>Past second-person interrogative form (from “did you”)</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
-<tr><td><strong>whatcha</strong></td><td>What are / have you</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
-<tr><td><strong>ion</strong></td><td>I don't</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
-<tr><td><strong>aint</strong></td><td>Negative copula / auxiliary (written without an apostrophe)</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
-<tr><td><strong>innit</strong></td><td>General sentence-final confirmation tag</td><td><span class="tag tag-new">ACCEPTED</span></td></tr>
-</table>
-<h3>dunno — lexical verb “not know”</h3>
-<p><code>dunno</code> is treated as a single independent verb meaning “to not know” and takes regular person and past endings.</p>
-<table><tr><th>Form</th><th>Meaning</th></tr>
-<tr><td><strong>dunnoka</strong></td><td>I / we don't know</td></tr>
-<tr><td><strong>dunnok</strong></td><td>You don't know</td></tr>
-<tr><td><strong>dunnos</strong></td><td>He / she / it / they don't know</td></tr>
-<tr><td><strong>dunnokaed</strong></td><td>I / we didn't know</td></tr>
+
+<h3 data-ja="独立動詞 dunno（知らない）" data-en="dunno — lexical verb “not know”">独立動詞 dunno（知らない）</h3>
+<p data-ja="dunno は「知らない」を意味する1つの独立した動詞として扱い、通常の人称語尾・過去語尾を取ります。" data-en="dunno is treated as a single independent verb meaning “to not know” and takes regular person and past endings.">dunno は「知らない」を意味する1つの独立した動詞として扱い、通常の人称語尾・過去語尾を取ります。</p>
+<table><tr><th data-ja="活用形" data-en="Form">活用形</th><th data-ja="意味" data-en="Meaning">意味</th></tr>
+<tr><td><strong class="ec">dunnoka</strong></td><td data-ja="私／私たちは知らない" data-en="I / we don't know">私／私たちは知らない</td></tr>
+<tr><td><strong class="ec">dunnok</strong></td><td data-ja="あなたは知らない" data-en="You don't know">あなたは知らない</td></tr>
+<tr><td><strong class="ec">dunnos</strong></td><td data-ja="彼／彼女／彼らは知らない" data-en="He / she / it / they don't know">彼／彼女／彼らは知らない</td></tr>
+<tr><td><strong class="ec">dunnokaed</strong></td><td data-ja="私／私たちは知らなかった" data-en="I / we didn't know">私／私たちは知らなかった</td></tr>
 </table>
 </section>
+
 <section id="examples">
-<span class="section-num">§ 9</span><h2>Example Sentences</h2>
-<div class="example"><span class="example-label">SELF-INTRODUCTION (DROPPED SUBJECT)</span><em>am Ritsuto</em><br>“I am Ritsuto.”</div>
-<div class="example"><span class="example-label">GREETING</span><em>Nais to meet you</em><br>“Nice to meet you.”</div>
-<div class="example"><span class="example-label">QUESTION (SECOND PERSON -k)</span><em>how do eatk dinar</em><br>“How do you eat dinner?”</div>
-<div class="example"><span class="example-label">THE QUICK BROWN FOX</span><em>þe kuik brown foks jumps over þe leizy dog.</em></div>
-<div class="example"><span class="example-label">PAST</span><em>watchkaed</em><br>“I saw.”</div>
-<div class="example"><span class="example-label">UNWANTED VIEWING</span><em>ma hooka the movi wiþ him</em><br>“I ended up having to watch a movie I didn't want to see with him.”</div>
-<div class="example"><span class="example-label">DESTINY</span><em>Peepol noll daika.</em><br>“People are destined to die.”</div>
+<span class="section-num">§ 9</span>
+<h2 data-ja="例文" data-en="Example Sentences">例文</h2>
+<div class="example"><span class="example-label">SELF-INTRODUCTION (DROPPED SUBJECT)</span><em>am Ritsuto</em><br><span data-ja="「私はリツトです」" data-en="“I am Ritsuto.”">「私はリツトです」</span></div>
+<div class="example"><span class="example-label">GREETING</span><em>Nais to meet you</em><br><span data-ja="「はじめまして／よろしく」" data-en="“Nice to meet you.”">「はじめまして／よろしく」</span></div>
+<div class="example"><span class="example-label">QUESTION (SECOND PERSON -k)</span><em>how do eatk dinar</em><br><span data-ja="「どうやって夕食を食べますか？」" data-en="“How do you eat dinner?”">「どうやって夕食を食べますか？」</span></div>
+<div class="example"><span class="example-label">PANGRAM</span><em>þe kuik brown foks jumps over þe leizy dog.</em></div>
+<div class="example"><span class="example-label">DESTINY</span><em>Peepol noll daika.</em><br><span data-ja="「人間は死ぬ運命にある」" data-en="“People are destined to die.”">「人間は死ぬ運命にある」</span></div>
 </section>
+
+<section id="story">
+<span class="section-num">§ 10</span>
+<h2 data-ja="物語：ジャックと豆の木（東暦2045改訂版 × 西暦2026年英語訳）" data-en="Story: Jak and þe Beenstok (2045 vs 2026 English)">物語：ジャックと豆の木（東暦2045改訂版 × 西暦2026年英語訳）</h2>
+<p class="chapter-intro" data-ja="マジック e 廃止（time → taim、wake → weik、take → teik）・代名詞／疑問詞保持・口語融合形・dunno 活用・hookaten を適用した改訂版と、西暦2026年標準英語訳の対訳です。" data-en="Rewritten under the no-magic-e rule (time → taim, wake → weik, take → teik), alongside the 2026 CE standard English translation.">マジック e 廃止（time → taim、wake → weik、take → teik）・代名詞／疑問詞保持・口語融合形・dunno 活用・hookaten を適用した改訂版と、西暦2026年標準英語訳の対訳です。</p>
+
+<div class="story-grid">
+  <div class="story-col ec">
+    <h4 data-ja="東暦2045英語（改訂版）" data-en="Eastern Calendar English (2045)">東暦2045英語（改訂版）</h4>
+    <p>Long taim ago, þer livsed a boy neimed Jak wiþ his muma. Þey havsed no moni and onli wan old kow. Wan dei, þe muma says:<br>“Jak, we gotta sell þe kow. We aint havka eni dinar tunait, innit?”<br>“Okei,” says Jak. “Ma goka to þe market.”</p>
+    <p>On þe wei, Jak meetsed an old man. Þe old man holds faiv majik beenz in his hand.<br>“Whatcha gonna do wiþ þat kow?” he asks.<br>“Gonna sellka it for moni,” says Jak.<br>“Na, treid þe kow for þeez majik beenz,” says þe old man. “Þey noll grows up to þe skai.”<br>Jak dunnosed if it was reel, but he kinda laiksed þe aidia. So he teiksed þe beenz and runsed hom.</p>
+    <p>His muma getsed mad.<br>“Dija reeli treid þe kow for beenz?!” she shoutsed. “Dunnoka what to sei! We aint gonna eatka tunait!”<br>She throwsed þe beenz outta þe windo.</p>
+    <p>In þe morning, Jak weiksed up and hooksed autsaid. A jaiant beenstok standsed rait in frunt of þe haus! It goesed all þe wei into þe klaudz.<br>“Whoah,” says Jak. “Am gonna klaimbka up þer.”</p>
+    <p>Jak klaimbsed and klaimbsed until he komsed to a big kastel in þe skai. He opensed þe dor and peeksed insaid. Sadenli, a hyuj jaiant stompsed in and shoutsed:<br>“Fee, fai, fo, fam! I smellka þe blad of a hyuman!”<br>Jak haidsed andar þe teibol. He aint wanna be hookaten by þe jaiant!<br>Þe jaiant sitsed daun wiþ a golden hen and a lotta gold koinz. “Lei!” says þe jaiant, and þe hen leised a golden egg. Soon, þe jaiant fallsed asliip.</p>
+    <p>Jak wisparsed: “Am boutta grabka þe hen and runka outta hiir.”<br>He grabsed þe hen, but þe hen skwaksed laud! Þe jaiant weiksed up!<br>“Stop! Whatcha tryna teik?!”<br>“Ion wanna dai!” Jak yellsed. “Am finna runka fast!”</p>
+    <p>Jak reised daun þe beenstok. Þe jaiant komsed rait bihaind him, tryna katch him. When Jak riichsed þe botom, he shoutsed to his muma:<br>“Bringka þe aks! Kuik!”<br>He chopsed þe beenstok. <em>KRAK!</em> Þe beenstok fallsed, and þe jaiant tambolsed daun. He noll not boþar þem agen.</p>
+    <p>Aftar þat dei, Jak and his muma havsed a lotta gold eggz and olweiz eatkaed nais dinar.<br>“Peepol dunnoka what majik kan do, innit?” says Jak, smailing.</p>
+  </div>
+
+  <div class="story-col">
+    <h4 data-ja="西暦2026年 英語訳（Standard English）" data-en="2026 CE Standard English Translation">西暦2026年 英語訳（Standard English）</h4>
+    <p>A long time ago, there lived a boy named Jack with his mother. They had no money and only one old cow. One day, his mother said:<br>“Jack, we’ve got to sell the cow. We don’t have any dinner tonight, right?”<br>“Okay,” said Jack. “I’ll go to the market.”</p>
+    <p>On the way, Jack met an old man holding five magic beans in his hand.<br>“What are you going to do with that cow?” he asked.<br>“I’m going to sell it for money,” said Jack.<br>“No, trade the cow for these magic beans,” said the old man. “They’re destined to grow all the way up to the sky.”<br>Jack didn’t know if it was real, but he kind of liked the idea. So he took the beans and ran home.</p>
+    <p>His mother got angry.<br>“Did you really trade the cow for beans?!” she shouted. “I don’t know what to say! We aren’t going to eat tonight!”<br>She threw the beans out the window.</p>
+    <p>In the morning, Jack woke up and looked outside. A giant beanstalk stood right in front of the house, stretching all the way into the clouds.<br>“Whoa,” said Jack. “I’m going to climb up there.”</p>
+    <p>Jack climbed and climbed until he reached a big castle in the sky. He opened the door and peeked inside. Suddenly, a huge giant stomped in and shouted:<br>“Fee, fi, fo, fum! I smell the blood of a human!”<br>Jack hid under the table. He didn’t want to be caught sight of by the giant!<br>The giant sat down with a golden hen and a lot of gold coins. “Lay!” said the giant, and the hen laid a golden egg. Soon, the giant fell asleep.</p>
+    <p>Jack whispered, “I’m about to grab the hen and run out of here.”<br>He grabbed the hen, but it squawked loudly! The giant woke up.<br>“Stop! What are you trying to take?!”<br>“I don’t want to die!” Jack yelled. “I’m about to run fast!”</p>
+    <p>Jack raced down the beanstalk. The giant came right behind him, trying to catch him. When Jack reached the bottom, he shouted to his mother:<br>“Bring the axe! Quick!”<br>He chopped the beanstalk. <em>CRACK!</em> It fell, and the giant tumbled down. He would never bother them again.</p>
+    <p>After that day, Jack and his mother had a lot of golden eggs and always ate nice dinners.<br>“People don’t know what magic can do, right?” said Jack, smiling.</p>
+  </div>
+</div>
+</section>
+
 <section id="summary">
-<span class="section-num">§ 10</span><h2>Current Reference Table</h2>
+<span class="section-num">§ 11</span>
+<h2 data-ja="現在の仕様一覧表" data-en="Current Reference Table">現在の仕様一覧表</h2>
 <table class="summary-table">
-<tr><th>Feature</th><th>Current specification</th></tr>
-<tr><td>Pronunciation reference</td><td>Scottish Standard English (rhotic)</td></tr>
-<tr><td>Vowels (monophthongs)</td><td>a /a/, e /ɛ~e/, i /ɪ~i/, o /ɔ~o/, u /ʉ~u/</td></tr>
-<tr><td>Diphthongs</td><td>ai /aɪ~ʌi/, au/ow /ʌʉ~aʊ/, oi/oy /ɔɪ~ɔe/</td></tr>
-<tr><td>Schwa / word-final -a</td><td>No phonemic schwa /ə/; word-final -a pronounced /a/</td></tr>
-<tr><td>th / þ</td><td>/θ/ voiceless; /ð/ voiced</td></tr>
-<tr><td>q / c</td><td>Both become k</td></tr>
-<tr><td>x</td><td>Becomes ks</td></tr>
-<tr><td>Silent / magic e</td><td>Removed outside pronouns and question words (e.g., time → taim)</td></tr>
-<tr><td>Word-final y</td><td>Common</td></tr>
-<tr><td>Word order</td><td>SVO main order; subject may be omitted when clear</td></tr>
-<tr><td>First person</td><td>-ka</td></tr>
-<tr><td>Second person</td><td>-k</td></tr>
-<tr><td>Third person</td><td>-s</td></tr>
-<tr><td>Past</td><td>Person ending + -ed</td></tr>
-<tr><td>Hook</td><td>Unwanted / involuntary seeing</td></tr>
-<tr><td>-ten</td><td>Passive / caused-to-experience marker</td></tr>
-<tr><td>ma</td><td>General future</td></tr>
-<tr><td>will</td><td>Ordinary modal use</td></tr>
-<tr><td>noll</td><td>Externally determined / fated future</td></tr>
-<tr><td>not</td><td>Directly negates the verb</td></tr>
-<tr><td>to-fused forms</td><td>wanna, gonna, gotta, hafta, usta, supposta, oughta, tryna, finna, boutta</td></tr>
-<tr><td>of-fused forms</td><td>kinda, sorta, outta, lotta</td></tr>
-<tr><td>Functional forms</td><td>dija, whatcha, ion, aint, innit</td></tr>
-<tr><td>dunno</td><td>Single verb “not know” (dunnoka / dunnok / dunnos / dunnokaed)</td></tr>
-<tr><td>Open areas</td><td>Legacy bræd (æ) alignment, detailed -ten morphology, full question syntax, consonant clusters</td></tr>
+<tr><th data-ja="項目" data-en="Feature">項目</th><th data-ja="現在の仕様" data-en="Current specification">現在の仕様</th></tr>
+<tr><td data-ja="発音基準" data-en="Pronunciation reference">発音基準</td><td class="ec-text">Scottish Standard English (rhotic)</td></tr>
+<tr><td data-ja="単母音" data-en="Vowels (monophthongs)">単母音</td><td class="ec-text">a /a/, e /ɛ~e/, i /ɪ~i/, o /ɔ~o/, u /ʉ~u/</td></tr>
+<tr><td data-ja="二重母音" data-en="Diphthongs">二重母音</td><td class="ec-text">ai /aɪ~ʌi/, ei /eɪ~e/, au/ow /ʌʉ~aʊ/, oi/oy /ɔɪ~ɔe/</td></tr>
+<tr><td data-ja="シュワ / 語末 -a" data-en="Schwa / word-final -a">シュワ / 語末 -a</td><td data-ja="音素シュワなし。語末 -a は /a/" data-en="No phonemic schwa /ə/; word-final -a pronounced /a/">音素シュワなし。語末 -a は /a/</td></tr>
+<tr><td data-ja="歯摩擦音" data-en="th / þ">歯摩擦音</td><td class="ec-text">th /θ/ · þ /ð/</td></tr>
+<tr><td data-ja="マジック e" data-en="Silent / magic e">マジック e</td><td data-ja="代名詞・疑問詞以外で廃止（time → taim, wake → weik, take → teik）" data-en="Removed outside pronouns &amp; question words (time → taim, wake → weik, take → teik)">代名詞・疑問詞以外で廃止（time → taim, wake → weik, take → teik）</td></tr>
+<tr><td data-ja="人称語尾" data-en="Person endings">人称語尾</td><td class="ec-text">1P -ka / 2P -k / 3P -s</td></tr>
+<tr><td data-ja="過去形" data-en="Past">過去形</td><td data-ja="人称語尾 + -ed" data-en="Person ending + -ed">人称語尾 + -ed</td></tr>
+<tr><td data-ja="口語融合形" data-en="Fused forms">口語融合形</td><td class="ec-text">wanna, gonna, gotta, hafta, usta, supposta, oughta, tryna, finna, boutta, kinda, sorta, outta, lotta</td></tr>
+<tr><td data-ja="機能語" data-en="Functional forms">機能語</td><td class="ec-text">dija, whatcha, ion, aint, innit</td></tr>
+<tr><td data-ja="dunno" data-en="dunno">dunno</td><td class="ec-text">dunnoka / dunnok / dunnos / dunnokaed</td></tr>
+<tr><td data-ja="未定義領域" data-en="Open areas">未定義領域</td><td data-ja="bræd の æ 整合、-ten 形態論詳細、疑問文全体構文" data-en="Legacy bræd (æ) alignment, detailed -ten morphology, full question syntax">bræd の æ 整合、-ten 形態論詳細、疑問文全体構文</td></tr>
 </table>
 </section>
 </div>
+
 <footer><div>EASTERN CALENDAR ENGLISH — GRAMMAR REFERENCE &nbsp;·&nbsp; <span>東暦 2045</span></div><div style="margin-top:0.5rem; font-size:0.7rem;">EC2045 · ONVA World Archive</div></footer>
-<script defer src="i18n.js?v=20261219-ecenglish" data-language-target="header .container" data-site="2045english" data-ja="東暦英語の文法仕様を参照できるガイド。" data-en="A grammar reference for Eastern Calendar English."></script>
+
+<script>
+(() => {
+  const key = 'ec2045-basic-language';
+  const buttons = document.querySelectorAll('[data-lang-btn]');
+  const nodes = document.querySelectorAll('[data-ja][data-en]');
+  function setLanguage(lang) {
+    const next = lang === 'en' ? 'en' : 'ja';
+    document.documentElement.lang = next;
+    nodes.forEach(el => {
+      el.textContent = next === 'en' ? el.dataset.en : el.dataset.ja;
+    });
+    buttons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === next));
+    });
+    try { localStorage.setItem(key, next); } catch {}
+  }
+  let initial = 'ja';
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === 'en' || saved === 'ja') initial = saved;
+  } catch {}
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
+  });
+  setLanguage(initial);
+})();
+</script>
 </body>
 </html>
