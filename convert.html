@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eastern Calendar English Converter — 東暦英語変換ツール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f3ee;
+  --bg2: #eceae3;
+  --card: #fffdf9;
+  --ink: #1a1814;
+  --ink2: #4a4740;
+  --ink3: #7a7770;
+  --accent: #2a3f6e;
+  --accent2: #c8401a;
+  --rule: #c8c4bc;
+  --code-bg: #e8e4dd;
+  --font-en: 'Times New Roman', Times, Georgia, serif;
+  --font-ja: 'Noto Sans JP', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ja);
+  font-size: 15.5px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-en);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
+}
+
+.en-font, textarea, #outputText, .token-word, h1 {
+  font-family: var(--font-en);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1, "clig" 1;
+}
+
+header {
+  border-bottom: 2px solid var(--ink);
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  background: var(--bg);
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--accent) 100%);
+}
+
+.header-year {
+  font-family: var(--font-ja);
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  color: var(--ink3);
+  margin-bottom: 0.35rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: normal;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.header-sub {
+  font-size: 0.88rem;
+  color: var(--ink3);
+  margin-top: 0.45rem;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.back-link:hover { border-color: var(--accent); }
+
+.lang-switch {
+  display: inline-flex;
+  padding: 0.2rem;
+  border: 1px solid var(--rule);
+  background: var(--bg2);
+  border-radius: 4px;
+}
+
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: var(--ink2);
+  padding: 0.28rem 0.8rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: var(--font-ja);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.presets-label {
+  font-size: 0.78rem;
+  color: var(--ink3);
+  margin-right: 0.25rem;
+}
+
+.preset-btn {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink2);
+  padding: 0.32rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
+}
+
+.options-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--ink2);
+  user-select: none;
+}
+
+.options-bar input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.io-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+@media (max-width: 740px) {
+  .io-grid { grid-template-columns: 1fr; }
+}
+
+.pane {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pane.output {
+  background: #eef3f8;
+  border-color: #b8c8e8;
+}
+
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  background: rgba(0, 0, 0, 0.025);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pane-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.small-btn {
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink2);
+  font-size: 0.75rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--font-ja);
+}
+
+.small-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.small-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+textarea, #outputText {
+  width: 100%;
+  min-height: 210px;
+  padding: 1rem;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  resize: vertical;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink3);
+}
+
+.inspector {
+  margin-top: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+}
+
+.inspector h2 {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.b-dict { background: #e4f5e8; color: #1f5f35; border: 1px solid #b4dfc0; }
+.b-rule { background: #fff3e0; color: #8a4b00; border: 1px solid #f0cfa0; }
+.b-fused { background: #e4edf5; color: #1f3c70; border: 1px solid #b8c8e8; }
+.b-keep { background: #f0eee9; color: #5c5952; border: 1px solid #d4d0c7; }
+.b-morph { background: #fae8e4; color: #9c2f12; border: 1px solid #eabcb0; }
+.b-conj { background: #efe6fb; color: #542a8a; border: 1px solid #ceb9ee; }
+
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.token-chip {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.token-chip .token-orig {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.token-chip .token-word {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+footer {
+  background: var(--ink);
+  color: #999;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  margin-top: 2rem;
+}
+
+footer span { color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-year">東暦 2045 — ORTHOGRAPHY TOOL</div>
+  <h1>Eastern Calendar English Converter</h1>
+  <div class="header-sub" data-ja="西暦2026年英語 → 東暦2045英語（No more Magic e will bother you.）" data-en="2026 CE English → Eastern Calendar English (No more Magic e will bother you.)">西暦2026年英語 → 東暦2045英語（No more Magic e will bother you.）</div>
+  <div class="top-bar">
+    <a class="back-link" href="index.html" data-ja="← 文法仕様書へ戻る" data-en="← Back to Grammar Reference">← 文法仕様書へ戻る</a>
+    <div class="lang-switch" role="group" aria-label="Language / 言語">
+      <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="presets">
+    <span class="presets-label" data-ja="例文：" data-en="Samples:">例文：</span>
+    <button type="button" class="preset-btn" data-sample="greeting" data-ja="挨拶・自己紹介" data-en="Greeting">挨拶・自己紹介</button>
+    <button type="button" class="preset-btn" data-sample="magic" data-ja="マジックeなし確認" data-en="No Magic e">マジックeなし確認</button>
+    <button type="button" class="preset-btn" data-sample="colloquial" data-ja="口語・dunno" data-en="Colloquial &amp; dunno">口語・dunno</button>
+    <button type="button" class="preset-btn" data-sample="conjugation" data-ja="人称活用テスト" data-en="Conjugation">人称活用テスト</button>
+    <button type="button" class="preset-btn" data-sample="story" data-ja="ジャックと豆の木" data-en="Jack &amp; Beanstalk">ジャックと豆の木</button>
+    <button type="button" class="preset-btn" data-sample="pangram" data-ja="パングラム" data-en="Pangram">パングラム</button>
+  </div>
+
+  <div class="options-bar">
+    <label><input type="checkbox" id="optFuse" checked><span data-ja="口語融合形を適用 (wanna / gonna / hafta / dija / dunno / aint)" data-en="Apply fused colloquial forms (wanna, gonna, hafta, dija, dunno, aint)">口語融合形を適用 (wanna / gonna / hafta / dija / dunno / aint)</span></label>
+    <label><input type="checkbox" id="optKeepPronouns" checked><span data-ja="代名詞・疑問詞は維持" data-en="Preserve pronouns &amp; question words">代名詞・疑問詞は維持</span></label>
+    <label><input type="checkbox" id="optConjugate" checked><span data-ja="人称語尾の活用を適用 (1P -ka / 2P -k / 3P -s / 過去 -ed)" data-en="Apply person conjugation (1P -ka / 2P -k / 3P -s / past -ed)">人称語尾の活用を適用 (1P -ka / 2P -k / 3P -s / 過去 -ed)</span></label>
+    <label><input type="checkbox" id="optKeepMorphemes" checked><span data-ja="文法語尾 (-ka/-k/-s/-ed/-ten) を保護" data-en="Protect morphemes (-ka/-k/-s/-ed/-ten)">文法語尾 (-ka/-k/-s/-ed/-ten) を保護</span></label>
+    <label><input type="checkbox" id="optThorn" checked><span data-ja="有声 th を þ に変換 (the → þe)" data-en="Convert voiced th to þ (the → þe)">有声 th を þ に変換 (the → þe)</span></label>
+    <label><input type="checkbox" id="optInspector" checked><span data-ja="変換内訳を表示" data-en="Show word breakdown">変換内訳を表示</span></label>
+  </div>
+
+  <div class="io-grid">
+    <div class="pane">
+      <div class="pane-head">
+        <span data-ja="入力（西暦2026年 英語）" data-en="Input (2026 CE English)">入力（西暦2026年 英語）</span>
+        <div class="pane-actions">
+          <button type="button" class="small-btn" id="clearBtn" data-ja="クリア" data-en="Clear">クリア</button>
+        </div>
+      </div>
+      <textarea id="inputText" placeholder="Type English text here..." spellcheck="false">It is time to wake up and take a nice dinner!
+I don't know what you are going to do, but we have to trade the cow.
+Did you see the quick brown fox jump over the lazy dog?</textarea>
+      <div class="stats-bar">
+        <span id="inputStats">0 words</span>
+        <span data-ja="リアルタイム変換" data-en="Live conversion">リアルタイム変換</span>
+      </div>
+    </div>
+
+    <div class="pane output">
+      <div class="pane-head">
+        <span data-ja="出力（東暦2045英語）" data-en="Output (Eastern Calendar English)">出力（東暦2045英語）</span>
+        <div class="pane-actions">
+          <button type="button" class="small-btn primary" id="copyBtn" data-ja="コピー" data-en="Copy">コピー</button>
+        </div>
+      </div>
+      <div id="outputText" aria-live="polite"></div>
+      <div class="stats-bar">
+        <span id="outputStats">0 words</span>
+        <span id="changedStats">0 changed</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="inspector" id="inspectorBox">
+    <h2>
+      <span data-ja="変換内訳（適用ルール）" data-en="Conversion Breakdown">変換内訳（適用ルール）</span>
+      <span class="legend">
+        <span class="badge b-dict" data-ja="辞書規則" data-en="Dictionary">辞書規則</span>
+        <span class="badge b-fused" data-ja="口語融合" data-en="Fused">口語融合</span>
+        <span class="badge b-rule" data-ja="マジックe/ルール" data-en="Rule">マジックe/ルール</span>
+        <span class="badge b-conj" data-ja="人称活用" data-en="Conjugation">人称活用</span>
+        <span class="badge b-morph" data-ja="形態素保護" data-en="Morpheme">形態素保護</span>
+        <span class="badge b-keep" data-ja="維持" data-en="Kept">維持</span>
+      </span>
+    </h2>
+    <div class="token-list" id="tokenList"></div>
+  </section>
+</main>
+
+<footer><div>EASTERN CALENDAR ENGLISH — CONVERTER &nbsp;·&nbsp; <span>東暦 2045</span></div><div style="margin-top:0.35rem; font-size:0.7rem;">EC2045 · ONVA World Archive</div></footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const SAMPLES = {
+    greeting: "Nice to meet you!\nI am Ritsuto. How do you eat dinner?",
+    magic: "It is time to wake up and take a nice walk.\nThey want to trade the gold coin at the big house and smile.",
+    colloquial: "I don't know what you are going to do tonight.\nWe have to leave, we are about to run out of time.\nDid you really want to trade a lot of gold? It is kind of crazy, isn't it?",
+    story: "A long time ago, there lived a boy named Jack with his mother.\nThey had no money and only one old cow.\n\"Did you really trade the cow for beans?!\" she shouted.\n\"I don't know what to say!\"",
+    conjugation: "I watch the dog. You watch the dog. He watches the dog.\nI watched the dog. You watched the dog. She watched the dog.\nI don't know. You don't know. He doesn't know.\nI didn't know. You didn't know. They didn't know.\nI sleep. We eat dinner. You wake up. She took the coin. I saw the giant.",
+    pangram: "The quick brown fox jumps over the lazy dog."
+  };
+
+  // Pronouns & Question words kept unchanged per §2
+  const PRONOUNS_AND_WH = new Set([
+    'i','you','he','she','it','we','they','me','him','her','us','them',
+    'my','your','his','its','our','their','mine','yours','hers','ours','theirs',
+    'myself','yourself','himself','herself','itself','ourselves','themselves',
+    'what','when','where','why','who','whom','whose','which','how',
+    'whoever','whatever','whenever','wherever','however','whichever'
+  ]);
+
+  // Multi-word colloquial fusions (§8)
+  const PHRASE_RULES = [
+    [/\bdo\s+not\s+know\b/gi, 'dunno', 'fused'],
+    [/\bdon['’]t\s+know\b/gi, 'dunno', 'fused'],
+    [/\bi\s+don['’]t\b/gi, 'ion', 'fused'],
+    [/\bi\s+do\s+not\b/gi, 'ion', 'fused'],
+    [/\bdid\s+you\b/gi, 'dija', 'fused'],
+    [/\bwhat\s+are\s+you\b/gi, 'whatcha', 'fused'],
+    [/\bwhat\s+have\s+you\b/gi, 'whatcha', 'fused'],
+    [/\bhave\s+got\s+to\b/gi, 'gotta', 'fused'],
+    [/\ba\s+lot\s+of\b/gi, 'lotta', 'fused'],
+    [/\bwant\s+to\b/gi, 'wanna', 'fused'],
+    [/\bgoing\s+to\b/gi, 'gonna', 'fused'],
+    [/\bgot\s+to\b/gi, 'gotta', 'fused'],
+    [/\bhave\s+to\b/gi, 'hafta', 'fused'],
+    [/\bhas\s+to\b/gi, 'hafta', 'fused'],
+    [/\bused\s+to\b/gi, 'usta', 'fused'],
+    [/\bsupposed\s+to\b/gi, 'supposta', 'fused'],
+    [/\bought\s+to\b/gi, 'oughta', 'fused'],
+    [/\btrying\s+to\b/gi, 'tryna', 'fused'],
+    [/\bfixing\s+to\b/gi, 'finna', 'fused'],
+    [/\babout\s+to\b/gi, 'boutta', 'fused'],
+    [/\bkind\s+of\b/gi, 'kinda', 'fused'],
+    [/\bsort\s+of\b/gi, 'sorta', 'fused'],
+    [/\bout\s+of\b/gi, 'outta', 'fused'],
+    [/\bisn['’]t\s+it\b/gi, 'innit', 'fused'],
+    [/\bain['’]t\b/gi, 'aint', 'fused'],
+    [/\baren['’]t\b/gi, 'aint', 'fused'],
+    [/\bisn['’]t\b/gi, 'aint', 'fused'],
+    [/\bdoesn['’]t\b/gi, 'aint', 'fused'],
+    [/\bdoes\s+not\b/gi, 'aint', 'fused']
+  ];
+
+  // Voiced th words -> þ
+  const THORN_WORDS = {
+    'the': 'þe',
+    'this': 'þis',
+    'that': 'þat',
+    'these': 'þeez',
+    'those': 'þoz',
+    'there': 'þer',
+    'then': 'þen',
+    'than': 'þan',
+    'with': 'wiþ',
+    'other': 'oþar',
+    'brother': 'broþar',
+    'father': 'faþar',
+    'mother': 'muma',
+    'bother': 'boþar',
+    'without': 'wiþaut',
+    'within': 'wiþin',
+    'together': 'tugeþar',
+    'either': 'eiþar',
+    'neither': 'neiþar',
+    'weather': 'weþar'
+  };
+
+  // Curated Eastern Calendar English dictionary (from spec + story + common words)
+  const DICT = {
+    'time': 'taim',
+    'wake': 'weik',
+    'take': 'teik',
+    'trade': 'treid',
+    'nice': 'nais',
+    'dinner': 'dinar',
+    'have': 'hav',
+    'final': 'fainal',
+    'question': 'kuestyen',
+    'apple': 'appou',
+    'bread': 'bræd',
+    'die': 'dai',
+    'live': 'laiv',
+    'lived': 'livsed',
+    'life': 'laif',
+    'like': 'laik',
+    'hide': 'haid',
+    'name': 'neim',
+    'named': 'neimed',
+    'smile': 'smail',
+    'smiling': 'smailing',
+    'race': 'reis',
+    'raced': 'reised',
+    'house': 'haus',
+    'mouse': 'maus',
+    'out': 'aut',
+    'outside': 'autsaid',
+    'inside': 'insaid',
+    'down': 'daun',
+    'cloud': 'klaud',
+    'clouds': 'klaudz',
+    'loud': 'laud',
+    'cow': 'kow',
+    'lazy': 'leizy',
+    'quick': 'kuik',
+    'fox': 'foks',
+    'movie': 'movi',
+    'people': 'peepol',
+    'beanstalk': 'beenstok',
+    'beans': 'beenz',
+    'giant': 'jaiant',
+    'magic': 'majik',
+    'money': 'moni',
+    'only': 'onli',
+    'one': 'wan',
+    'five': 'faiv',
+    'nine': 'nain',
+    'fine': 'fain',
+    'line': 'lain',
+    'mine': 'main',
+    'bike': 'baik',
+    'drive': 'draiv',
+    'write': 'rait',
+    'white': 'wait',
+    'right': 'rait',
+    'light': 'lait',
+    'night': 'nait',
+    'tonight': 'tunait',
+    'fight': 'fait',
+    'might': 'mait',
+    'sight': 'sait',
+    'high': 'hai',
+    'sky': 'skai',
+    'buy': 'bai',
+    'guy': 'gai',
+    'eye': 'ai',
+    'cry': 'krai',
+    'try': 'trai',
+    'fly': 'flai',
+    'dry': 'drai',
+    'day': 'dei',
+    'way': 'wei',
+    'say': 'sei',
+    'pay': 'pei',
+    'may': 'mei',
+    'play': 'plei',
+    'stay': 'stei',
+    'gray': 'grei',
+    'away': 'awei',
+    'today': 'tudei',
+    'okay': 'okei',
+    'always': 'olweiz',
+    'make': 'meik',
+    'cake': 'keik',
+    'lake': 'leik',
+    'bake': 'beik',
+    'fake': 'feik',
+    'shake': 'sheik',
+    'late': 'leit',
+    'gate': 'geit',
+    'hate': 'heit',
+    'date': 'deit',
+    'rate': 'reit',
+    'same': 'seim',
+    'game': 'geim',
+    'came': 'keim',
+    'face': 'feis',
+    'place': 'pleis',
+    'space': 'speis',
+    'case': 'keis',
+    'save': 'seiv',
+    'wave': 'weiv',
+    'cave': 'keiv',
+    'rain': 'rein',
+    'train': 'trein',
+    'brain': 'brein',
+    'pain': 'pein',
+    'main': 'mein',
+    'castle': 'kastel',
+    'blood': 'blad',
+    'human': 'hyuman',
+    'huge': 'hyuj',
+    'table': 'teibol',
+    'coin': 'koin',
+    'coins': 'koinz',
+    'climb': 'klaimb',
+    'asleep': 'asliip',
+    'whisper': 'wispar',
+    'catch': 'katch',
+    'reach': 'riich',
+    'axe': 'aks',
+    'again': 'agen',
+    'really': 'reeli',
+    'real': 'reel',
+    'idea': 'aidia',
+    'water': 'watar',
+    'after': 'aftar',
+    'before': 'bifor',
+    'over': 'ovar',
+    'under': 'andar',
+    'never': 'nevar',
+    'ever': 'evar',
+    'every': 'evri',
+    'very': 'veri',
+    'because': 'bikoz',
+    'work': 'wark',
+    'word': 'ward',
+    'world': 'warld',
+    'friend': 'frend',
+    'school': 'skool',
+    'know': 'no',
+    'come': 'kom',
+    'some': 'sam',
+    'love': 'lav',
+    'good': 'gud',
+    'look': 'luk',
+    'back': 'bak',
+    'black': 'blak',
+    'window': 'windo',
+    'front': 'frunt',
+    'crazy': 'kreizy',
+    'jack': 'Jak',
+    'leave': 'liiv',
+    'eat': 'eat',
+    'sleep': 'sleep',
+    'meet': 'meet',
+    'door': 'dor',
+    'home': 'hom',
+    'walk': 'wok',
+    'gold': 'gold',
+    'shouted': 'shoutsed',
+    'woke': 'weiksed',
+    'took': 'teiksed',
+    'ran': 'runsed',
+    'said': 'says',
+    'had': 'havsed',
+    'saw': 'watchsed',
+    'eggs': 'eggz',
+    'here': 'hiir',
+    'suddenly': 'sadenli',
+    'bottom': 'botom',
+    'mother': 'muma'
+  };
+
+  // Already-established EC English forms to preserve as morphemes/special words
+  const EC_PROTECTED = new Set([
+    'ma','noll','hook','hooka','hookaten','hooksed','hookkaed',
+    'dunno','dunnoka','dunnok','dunnos','dunnokaed','dunnosed',
+    'wanna','gonna','gotta','hafta','usta','supposta','oughta','tryna','finna','boutta',
+    'kinda','sorta','outta','lotta','dija','whatcha','ion','aint','innit',
+    'watchka','watchk','watchs','watchkaed','watchked','watchsed',
+    'sleepka','sleepk','sleeps','daika','laivka','eatk','goka','sellka','runka',
+    'þe','þis','þat','þeez','þoz','þer','þen','þan','wiþ','ritsuto'
+  ]);
+
+  function matchCase(source, target) {
+    if (!source) return target;
+    if (source.length > 1 && source === source.toUpperCase()) return target.toUpperCase();
+    if (source[0] === source[0].toUpperCase() && source.slice(1) === source.slice(1).toLowerCase()) {
+      return target[0].toUpperCase() + target.slice(1);
+    }
+    return target;
+  }
+
+  function applyFallbackRules(word) {
+    let w = word.toLowerCase();
+    // Common suffix / digraph simplifications
+    w = w.replace(/tion\b/g, 'shen');
+    w = w.replace(/sion\b/g, 'zhen');
+    w = w.replace(/qu/g, 'ku');
+    w = w.replace(/q/g, 'k');
+    w = w.replace(/ph/g, 'f');
+    w = w.replace(/ck/g, 'k');
+    w = w.replace(/x/g, 'ks');
+    w = w.replace(/c(?=[eiy])/g, 's');
+    w = w.replace(/c/g, 'k');
+    w = w.replace(/igh/g, 'ai');
+    // Magic-e elimination (VCe at end of word)
+    if (w.length > 3 && !/(ee|ie|ue|oe|ae)$/.test(w)) {
+      w = w.replace(/([bcdfghjklmnpqrstvwxyzþ])a([bcdfghjklmnpqrstvwxyzþ])e$/g, '$1ei$2');
+      w = w.replace(/([bcdfghjklmnpqrstvwxyzþ])i([bcdfghjklmnpqrstvwxyzþ])e$/g, '$1ai$2');
+      w = w.replace(/([bcdfghjklmnpqrstvwxyzþ])o([bcdfghjklmnpqrstvwxyzþ])e$/g, '$1o$2');
+      w = w.replace(/([bcdfghjklmnpqrstvwxyzþ])u([bcdfghjklmnpqrstvwxyzþ])e$/g, '$1yu$2');
+      w = w.replace(/([bcdfghjklmnpqrstvwxyzþ])e$/g, '$1');
+    }
+    w = w.replace(/er\b/g, 'ar');
+    return w;
+  }
+
+  function convertToken(raw, opts) {
+    const lower = raw.toLowerCase();
+
+    if (opts.keepMorphemes && (EC_PROTECTED.has(lower) || /(kaed|ked|sed|ten|ka)$/.test(lower) && lower.length > 4)) {
+      return { out: raw, kind: 'morph', reason: 'morpheme' };
+    }
+
+    if (opts.keepPronouns && PRONOUNS_AND_WH.has(lower)) {
+      return { out: raw, kind: 'keep', reason: 'pronoun/wh' };
+    }
+
+    if (opts.thorn && Object.prototype.hasOwnProperty.call(THORN_WORDS, lower)) {
+      const mapped = THORN_WORDS[lower];
+      return { out: matchCase(raw, mapped), kind: 'dict', reason: 'þ / voiced th' };
+    }
+
+    if (Object.prototype.hasOwnProperty.call(DICT, lower)) {
+      const mapped = DICT[lower];
+      return { out: matchCase(raw, mapped), kind: mapped === lower ? 'keep' : 'dict', reason: 'dictionary' };
+    }
+
+    const ruled = applyFallbackRules(raw);
+    const changed = ruled !== lower;
+    return {
+      out: matchCase(raw, ruled),
+      kind: changed ? 'rule' : 'keep',
+      reason: changed ? 'no-magic-e/rule' : 'unchanged'
+    };
+  }
+
+  // Person suffix lookup: 1P (speaker included) = -ka, 2P = -k, 3P = -s
+  const PERSON_MAP = {
+    'i': 'ka', 'we': 'ka',
+    'you': 'k',
+    'he': 's', 'she': 's', 'it': 's', 'they': 's'
+  };
+
+  // Adverbs / negator allowed between subject pronoun and verb
+  const SKIP_MODIFIERS = new Set([
+    'not', 'really', 'always', 'never', 'often', 'sometimes',
+    'also', 'just', 'still', 'already', 'ever', 'soon', 'again'
+  ]);
+
+  // Words that block conjugation of the immediately following verb (auxiliaries, modals, infinitive marker)
+  const BLOCK_NEXT = new Set([
+    'to', 'wanna', 'gonna', 'gotta', 'hafta', 'usta', 'supposta', 'oughta', 'tryna', 'finna', 'boutta',
+    'will', 'would', 'can', 'could', 'shall', 'should', 'may', 'might', 'must',
+    'do', 'does', 'did', 'ma', 'noll', 'aint', 'ion', 'dija', 'whatcha',
+    'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'
+  ]);
+
+  // Base, 3sg, and past verb forms -> { stem, past }
+  const VERB_TABLE = {};
+  function addVerb(stem, forms, pastForms = []) {
+    for (const f of forms) VERB_TABLE[f] = { stem, past: false };
+    for (const p of pastForms) VERB_TABLE[p] = { stem, past: true };
+  }
+  addVerb('watch', ['watch','watches'], ['watched']);
+  addVerb('watch', ['see','sees'], ['saw']);
+  addVerb('sleep', ['sleep','sleeps'], ['slept']);
+  addVerb('eat', ['eat','eats'], ['ate']);
+  addVerb('dai', ['die','dies'], ['died']);
+  addVerb('laiv', ['live','lives'], ['lived']);
+  addVerb('go', ['go','goes'], ['went']);
+  addVerb('sell', ['sell','sells'], ['sold']);
+  addVerb('run', ['run','runs'], ['ran']);
+  addVerb('weik', ['wake','wakes'], ['woke']);
+  addVerb('teik', ['take','takes'], ['took']);
+  addVerb('treid', ['trade','trades'], ['traded']);
+  addVerb('meik', ['make','makes'], ['made']);
+  addVerb('kom', ['come','comes'], ['came']);
+  addVerb('shout', ['shout','shouts'], ['shouted']);
+  addVerb('jump', ['jump','jumps'], ['jumped']);
+  addVerb('smail', ['smile','smiles'], ['smiled']);
+  addVerb('wok', ['walk','walks'], ['walked']);
+  addVerb('plei', ['play','plays'], ['played']);
+  addVerb('stei', ['stay','stays'], ['stayed']);
+  addVerb('sei', ['say','says'], ['said']);
+  addVerb('no', ['know','knows'], ['knew']);
+  addVerb('hav', ['have','has'], ['had']);
+  addVerb('laik', ['like','likes'], ['liked']);
+  addVerb('lav', ['love','loves'], ['loved']);
+  addVerb('want', ['want','wants'], ['wanted']);
+  addVerb('niid', ['need','needs'], ['needed']);
+  addVerb('think', ['think','thinks'], ['thought']);
+  addVerb('spiik', ['speak','speaks'], ['spoke']);
+  addVerb('riid', ['read','reads'], []);
+  addVerb('rait', ['write','writes'], ['wrote']);
+  addVerb('giv', ['give','gives'], ['gave']);
+  addVerb('bai', ['buy','buys'], ['bought']);
+  addVerb('klaimb', ['climb','climbs'], ['climbed']);
+  addVerb('katch', ['catch','catches'], ['caught']);
+  addVerb('riich', ['reach','reaches'], ['reached']);
+  addVerb('haid', ['hide','hides'], ['hid']);
+  addVerb('faind', ['find','finds'], ['found']);
+  addVerb('hiir', ['hear','hears'], ['heard']);
+  addVerb('wark', ['work','works'], ['worked']);
+  addVerb('tok', ['talk','talks'], ['talked']);
+  addVerb('open', ['open','opens'], ['opened']);
+  addVerb('kloz', ['close','closes'], ['closed']);
+  addVerb('start', ['start','starts'], ['started']);
+  addVerb('stop', ['stop','stops'], ['stopped']);
+  addVerb('kol', ['call','calls'], ['called']);
+  addVerb('ask', ['ask','asks'], ['asked']);
+  addVerb('trai', ['try','tries'], ['tried']);
+  addVerb('krai', ['cry','cries'], ['cried']);
+  addVerb('flai', ['fly','flies'], ['flew']);
+  addVerb('liiv', ['leave','leaves'], ['left']);
+  addVerb('meet', ['meet','meets'], ['met']);
+  addVerb('fiil', ['feel','feels'], ['felt']);
+  addVerb('drink', ['drink','drinks'], ['drank']);
+  addVerb('draiv', ['drive','drives'], ['drove']);
+  addVerb('help', ['help','helps'], ['helped']);
+  addVerb('muv', ['move','moves'], ['moved']);
+  addVerb('yuz', ['use','uses'], ['used']);
+  addVerb('larn', ['learn','learns'], ['learned','learnt']);
+  addVerb('laf', ['laugh','laughs'], ['laughed']);
+  addVerb('luk', ['look','looks'], ['looked']);
+  addVerb('weit', ['wait','waits'], ['waited']);
+  addVerb('win', ['win','wins'], ['won']);
+  addVerb('luz', ['lose','loses'], ['lost']);
+  addVerb('sit', ['sit','sits'], ['sat']);
+  addVerb('stand', ['stand','stands'], ['stood']);
+  addVerb('kat', ['cut','cuts'], []);
+  addVerb('put', ['put','puts'], []);
+  addVerb('kiip', ['keep','keeps'], ['kept']);
+  addVerb('bring', ['bring','brings'], ['brought']);
+  addVerb('hold', ['hold','holds'], ['held']);
+  addVerb('bild', ['build','builds'], ['built']);
+  addVerb('send', ['send','sends'], ['sent']);
+  addVerb('spend', ['spend','spends'], ['spent']);
+  addVerb('pei', ['pay','pays'], ['paid']);
+  addVerb('cheinj', ['change','changes'], ['changed']);
+  addVerb('tel', ['tell','tells'], ['told']);
+  addVerb('sho', ['show','shows'], ['showed']);
+  addVerb('tarn', ['turn','turns'], ['turned']);
+  addVerb('get', ['get','gets'], ['got']);
+  addVerb('du', ['do','does'], ['did']);
+  addVerb('dunno', ['dunno','dunnok','dunnoka','dunnos'], []);
+  addVerb('hook', ['hook','hooks'], ['hooked']);
+
+  function conjugateDunnoPhrases(text, conjHits) {
+    const rules = [
+      // Past dunno: I/we/you/he/she/it/they + didn't / did not + know
+      [/\b(i|we)\s+(?:didn['’]t|did\s+not)\s+know\b/gi, '$1 dunnokaed', 'dunnokaed'],
+      [/\b(you)\s+(?:didn['’]t|did\s+not)\s+know\b/gi, '$1 dunnoked', 'dunnoked'],
+      [/\b(he|she|it|they)\s+(?:didn['’]t|did\s+not)\s+know\b/gi, '$1 dunnosed', 'dunnosed'],
+      // Present dunno: I/we/you/he/she/it/they + don't / doesn't / do not / does not + know
+      [/\b(i|we)\s+(?:don['’]t|do\s+not)\s+know\b/gi, '$1 dunnoka', 'dunnoka'],
+      [/\b(you)\s+(?:don['’]t|do\s+not)\s+know\b/gi, '$1 dunnok', 'dunnok'],
+      [/\b(he|she|it|they)\s+(?:doesn['’]t|does\s+not|don['’]t|do\s+not)\s+know\b/gi, '$1 dunnos', 'dunnos'],
+      // Standalone dunno after pronoun
+      [/\b(i|we)\s+dunno\b/gi, '$1 dunnoka', 'dunnoka'],
+      [/\b(you)\s+dunno\b/gi, '$1 dunnok', 'dunnok'],
+      [/\b(he|she|it|they)\s+dunno\b/gi, '$1 dunnos', 'dunnos']
+    ];
+    let working = text;
+    for (const [regex, repl, hitWord] of rules) {
+      working = working.replace(regex, (match, subj) => {
+        conjHits.add(hitWord);
+        return repl.replace('$1', subj);
+      });
+    }
+    return working;
+  }
+
+  function tryConjugate(raw, personSuffix, opts) {
+    const lower = raw.toLowerCase();
+    if (!personSuffix) return null;
+    if (BLOCK_NEXT.has(lower) || PRONOUNS_AND_WH.has(lower)) return null;
+    if (Object.prototype.hasOwnProperty.call(VERB_TABLE, lower)) {
+      const info = VERB_TABLE[lower];
+      if (info.stem === 'du' && !info.past) return null; // leave aux do/does alone unless main verb
+      const out = info.past ? `${info.stem}${personSuffix}ed` : `${info.stem}${personSuffix}`;
+      return { out: matchCase(raw, out), kind: 'conj', reason: `person -${personSuffix}${info.past ? 'ed' : ''}` };
+    }
+    // Regular -ed past verb fallback right after a pronoun
+    if (lower.length > 4 && /ed$/.test(lower) && !/(kaed|ked|sed|ted|ded)$/.test(lower)) {
+      const rawStem = lower.replace(/ed$/, '');
+      const ecStem = Object.prototype.hasOwnProperty.call(DICT, rawStem) ? DICT[rawStem] : applyFallbackRules(rawStem);
+      return { out: matchCase(raw, `${ecStem}${personSuffix}ed`), kind: 'conj', reason: `past -${personSuffix}ed` };
+    }
+    return null;
+  }
+
+  function convertText(input, opts) {
+    let working = input;
+    const fusedHits = new Set();
+    const conjHits = new Set();
+
+    // 1. Person-conjugated dunno MUST run before generic PHRASE_RULES (otherwise "I don't" -> "ion" or "do not know" -> "dunno")
+    if (opts.conjugate && opts.fuse) {
+      working = conjugateDunnoPhrases(working, conjHits);
+    }
+
+    // 2. Generic colloquial phrase fusions (§8)
+    if (opts.fuse) {
+      for (const [regex, replacement] of PHRASE_RULES) {
+        working = working.replace(regex, match => {
+          fusedHits.add(replacement.toLowerCase());
+          return matchCase(match, replacement);
+        });
+      }
+    }
+
+    // 3. Tokenize preserving punctuation/whitespace, tracking active subject pronoun per clause
+    const tokens = [];
+    let pendingPerson = null;
+    let blockNextVerb = false;
+
+    const output = working.replace(/([A-Za-zþÞæÆ'’]+)|([.!?;:,()\[\]"“”\n]+|\s+)/g, (chunk, word, sep) => {
+      if (sep) {
+        if (/[.!?;:,\n]/.test(sep)) {
+          pendingPerson = null;
+          blockNextVerb = false;
+        }
+        return sep;
+      }
+
+      const lower = word.toLowerCase();
+
+      if (conjHits.has(lower)) {
+        tokens.push({ orig: word, out: word, kind: 'conj' });
+        pendingPerson = null;
+        blockNextVerb = false;
+        return word;
+      }
+
+      if (fusedHits.has(lower)) {
+        tokens.push({ orig: word, out: word, kind: 'fused' });
+        if (BLOCK_NEXT.has(lower)) {
+          blockNextVerb = true;
+          pendingPerson = null;
+        } else {
+          pendingPerson = null;
+          blockNextVerb = false;
+        }
+        return word;
+      }
+
+      // Subject pronoun starts a conjugation context (unless blocked by auxiliary like "do you")
+      if (opts.conjugate && Object.prototype.hasOwnProperty.call(PERSON_MAP, lower)) {
+        pendingPerson = PERSON_MAP[lower];
+        // Note: in "how do you eat", keep blocking off so nothing breaks or allow normal flow
+        blockNextVerb = false;
+        const res = convertToken(word, opts);
+        tokens.push({ orig: word, out: res.out, kind: res.kind });
+        return res.out;
+      }
+
+      // If previous token was a pronoun, try conjugating this verb
+      if (opts.conjugate && pendingPerson) {
+        if (SKIP_MODIFIERS.has(lower)) {
+          const res = convertToken(word, opts);
+          tokens.push({ orig: word, out: res.out, kind: res.kind });
+          return res.out;
+        }
+        if (BLOCK_NEXT.has(lower)) {
+          pendingPerson = null;
+          blockNextVerb = true;
+          const res = convertToken(word, opts);
+          tokens.push({ orig: word, out: res.out, kind: res.kind });
+          return res.out;
+        }
+        if (!blockNextVerb) {
+          const conj = tryConjugate(word, pendingPerson, opts);
+          pendingPerson = null;
+          if (conj) {
+            tokens.push({ orig: word, out: conj.out, kind: conj.kind });
+            return conj.out;
+          }
+        }
+        pendingPerson = null;
+      }
+
+      if (BLOCK_NEXT.has(lower)) {
+        blockNextVerb = true;
+      } else {
+        blockNextVerb = false;
+      }
+
+      const res = convertToken(word, opts);
+      tokens.push({ orig: word, out: res.out, kind: res.kind });
+      return res.out;
+    });
+
+    return { output, tokens };
+  }
+
+  const inputEl = document.getElementById('inputText');
+  const outputEl = document.getElementById('outputText');
+  const tokenListEl = document.getElementById('tokenList');
+  const inspectorBox = document.getElementById('inspectorBox');
+  const inputStatsEl = document.getElementById('inputStats');
+  const outputStatsEl = document.getElementById('outputStats');
+  const changedStatsEl = document.getElementById('changedStats');
+  const optFuse = document.getElementById('optFuse');
+  const optKeepPronouns = document.getElementById('optKeepPronouns');
+  const optConjugate = document.getElementById('optConjugate');
+  const optKeepMorphemes = document.getElementById('optKeepMorphemes');
+  const optThorn = document.getElementById('optThorn');
+  const optInspector = document.getElementById('optInspector');
+
+  function run() {
+    const opts = {
+      fuse: optFuse.checked,
+      keepPronouns: optKeepPronouns.checked,
+      conjugate: optConjugate.checked,
+      keepMorphemes: optKeepMorphemes.checked,
+      thorn: optThorn.checked
+    };
+    const { output, tokens } = convertText(inputEl.value, opts);
+    outputEl.textContent = output;
+
+    const inWords = (inputEl.value.match(/[A-Za-zþÞæÆ'’]+/g) || []).length;
+    const changed = tokens.filter(t => t.orig.toLowerCase() !== t.out.toLowerCase() || t.kind === 'fused' || t.kind === 'conj').length;
+    inputStatsEl.textContent = `${inWords} words`;
+    outputStatsEl.textContent = `${tokens.length} words`;
+    changedStatsEl.textContent = `${changed} transformed`;
+
+    inspectorBox.style.display = optInspector.checked ? 'block' : 'none';
+    if (optInspector.checked) {
+      tokenListEl.innerHTML = '';
+      for (const t of tokens) {
+        const chip = document.createElement('span');
+        const cls = t.kind === 'dict' ? 'b-dict' : t.kind === 'fused' ? 'b-fused' : t.kind === 'conj' ? 'b-conj' : t.kind === 'rule' ? 'b-rule' : t.kind === 'morph' ? 'b-morph' : 'b-keep';
+        chip.className = `token-chip ${cls}`;
+        const origSpan = document.createElement('span');
+        origSpan.className = 'token-orig';
+        origSpan.textContent = t.orig;
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'token-word';
+        wordSpan.textContent = t.out;
+        if (t.orig.toLowerCase() !== t.out.toLowerCase()) chip.append(origSpan);
+        chip.append(wordSpan);
+        tokenListEl.append(chip);
+      }
+    }
+  }
+
+  [inputEl, optFuse, optKeepPronouns, optConjugate, optKeepMorphemes, optThorn, optInspector].forEach(el => {
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    inputEl.value = '';
+    run();
+    inputEl.focus();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(outputEl.textContent);
+      const prev = btn.textContent;
+      btn.textContent = document.documentElement.lang === 'en' ? 'Copied!' : 'コピー完了';
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    } catch {}
+  });
+
+  document.querySelectorAll('[data-sample]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      inputEl.value = SAMPLES[btn.dataset.sample] || '';
+      run();
+    });
+  });
+
+  // UI Language toggle (shared localStorage key with index.html)
+  const langKey = 'ec2045-basic-language';
+  const langBtns = document.querySelectorAll('[data-lang-btn]');
+  const langNodes = document.querySelectorAll('[data-ja][data-en]');
+  function setLanguage(lang) {
+    const next = lang === 'en' ? 'en' : 'ja';
+    document.documentElement.lang = next;
+    langNodes.forEach(el => {
+      el.textContent = next === 'en' ? el.dataset.en : el.dataset.ja;
+    });
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === next)));
+    try { localStorage.setItem(langKey, next); } catch {}
+  }
+  let initialLang = 'ja';
+  try {
+    const saved = localStorage.getItem(langKey);
+    if (saved === 'en' || saved === 'ja') initialLang = saved;
+  } catch {}
+  langBtns.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.langBtn)));
+  setLanguage(initialLang);
+
+  run();
+})();
+</script>
+</body>
+</html>
