@@ -382,10 +382,7 @@ footer span { color: #fff; }
 <div class="header-year">東暦 2045 — LINGUISTIC REFERENCE</div>
 <h1 lang="en">Eastern Calendar English</h1>
 <div class="header-sub" data-ja="スコットランド英語基準の発音・ローマ字風の規則的正書法・話者視点の文法" data-en="Scottish English-based Pronunciation · Regularized Grammar">スコットランド英語基準の発音・ローマ字風の規則的正書法・話者視点の文法</div>
-<div class="lang-switch" role="group" aria-label="Language / 言語">
-  <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
-  <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
-</div>
+<div class="lang-switch" role="group" aria-label="Language / 言語"><span data-language-slot></span></div>
 </div></header>
 
 <nav><ul>
@@ -612,32 +609,6 @@ footer span { color: #fff; }
 
 <footer><div>EASTERN CALENDAR ENGLISH — GRAMMAR REFERENCE &nbsp;·&nbsp; <span>東暦 2045</span></div><div style="margin-top:0.5rem; font-size:0.7rem;">EC2045 · ONVA World Archive</div></footer>
 
-<script>
-(() => {
-  const key = 'ec2045-basic-language';
-  const buttons = document.querySelectorAll('[data-lang-btn]');
-  const nodes = document.querySelectorAll('[data-ja][data-en]');
-  function setLanguage(lang) {
-    const next = lang === 'en' ? 'en' : 'ja';
-    document.documentElement.lang = next;
-    nodes.forEach(el => {
-      el.textContent = next === 'en' ? el.dataset.en : el.dataset.ja;
-    });
-    buttons.forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === next));
-    });
-    try { localStorage.setItem(key, next); } catch {}
-  }
-  let initial = 'ja';
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved === 'en' || saved === 'ja') initial = saved;
-  } catch {}
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
-  });
-  setLanguage(initial);
-})();
-</script>
+<script defer src="i18n.js?v=20261230-locales" data-site="2045english" data-language-target="header"></script>
 </body>
 </html>
